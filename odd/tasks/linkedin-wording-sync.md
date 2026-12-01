@@ -45,7 +45,7 @@ Out of scope: layout, generator, publishing.
 - [x] S3 Career: Cathedral Software (approved; adds the city and drops "confidential").
 - [x] S4 Career: Mr. Milú (approved).
 - [x] S5 Career: International Security Networks, 2017 - 2018 (approved).
-- [ ] S6 Career: Universidad de Guantánamo (pending approval).
+- [x] S6 Career: Universidad de Guantánamo (approved).
 - [ ] S7 Career: UEB (pending approval).
 
 Wegow already matches.
@@ -63,7 +63,8 @@ Wegow already matches.
 - S3: 22 tests, OK; release build with 0 warnings; the new place is present in the built page.
 - S4: 22 tests, OK; release build with 0 warnings; new wording present in the built page.
 - S5: 22 tests, OK; release build with 0 warnings; new wording present in the built page.
+- S6: 22 tests, OK; release build with 0 warnings; new wording present in the built page.
 
 ## Next step
 
-Show S6 (Universidad de Guantánamo) to the owner and wait for approval.
+Show S7 (UEB) to the owner and wait for approval.
