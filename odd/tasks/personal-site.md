@@ -232,6 +232,21 @@ Drafted by the agent, not yet approved. Nothing here may be published before the
   0 warnings. Not done: a full visual pass of every section (screenshots were taken while the pane
   was hidden and its reveal animations were paused); the owner reviews the preview.
 
+- Owner round on 2026-11-30 (after the first preview):
+  - Hero lead reworded with the owner's wording, both languages: commit `1a77f51`. Approved text.
+  - Font licence texts: the owner decided not to add them for now.
+  - External links: all 11 URLs in `content/` answer 200 (GitHub, both docs sites, both PyPI pages,
+    LinkedIn). The site root answers 404 until the first publication.
+  - "1 star" singular on project cards: commit `88a24a6`. RED observed
+    (`'<strong>1</strong> star</span>' not found`), then GREEN, 10 tests.
+  - Independent fact check of the project write-ups and `oss` entries against fresh copies of the
+    READMEs and manifests: nothing wrong, unsupported or outdated. Overstated wording fixed in
+    commit `1b95401` ("read-only" for repositories that are not archived, the dj-hyperview schema
+    is a corrected one, cache label), plus four Spanish phrases. Left as is: the `executor` label
+    of the graphql-core node, and the historical `channels-api` dependency of the 2017 package.
+  - Existing public commits of the owner (graphene-django-extras, django-graphex) already use the
+    same author email as the local git configuration, so a noreply address would not hide it.
+
 ## Next step
 
 Owner review of the items under "Pending owner review" and "Open decisions before publication",
