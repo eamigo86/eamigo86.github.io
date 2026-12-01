@@ -571,7 +571,7 @@ def render_projects(c: dict, lang: str, ui: dict, gh: dict) -> str:
         site_repos = [idx[s["repo"].lower()] for s in p.get("sites", []) if s.get("repo", "").lower() in idx]
         meta = []
         if r:
-            meta.append(f'<li>{icon("star")}<span><strong>{r["stars"]}</strong> {esc(pu["stars"])}</span></li>')
+            meta.append(f'<li>{icon("star")}<span><strong>{r["stars"]}</strong> {esc(pu["star" if r["stars"] == 1 else "stars"])}</span></li>')
             meta.append(f'<li>{icon("clock")}<span>{esc(pu["updated"])} {esc(fmt_date(r["pushed_at"], ui))}</span></li>')
             meta.append(f'<li>{icon("flag")}<span>{esc(pu["since"])} {r["created_at"][:4]}</span></li>')
             if r.get("license") and r["license"] != "NOASSERTION":
@@ -580,7 +580,7 @@ def render_projects(c: dict, lang: str, ui: dict, gh: dict) -> str:
             stars = sum(sr["stars"] for sr in site_repos)
             pushed = max(sr["pushed_at"] for sr in site_repos)
             since = min(sr["created_at"] for sr in site_repos)[:4]
-            meta.append(f'<li>{icon("star")}<span><strong>{stars}</strong> {esc(pu["stars"])}</span></li>')
+            meta.append(f'<li>{icon("star")}<span><strong>{stars}</strong> {esc(pu["star" if stars == 1 else "stars"])}</span></li>')
             meta.append(f'<li>{icon("clock")}<span>{esc(pu["updated"])} {esc(fmt_date(pushed, ui))}</span></li>')
             meta.append(f'<li>{icon("flag")}<span>{esc(pu["since"])} {since}</span></li>')
         sites = ""

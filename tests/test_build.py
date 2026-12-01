@@ -154,6 +154,24 @@ class BuildTest(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("missing 'es' translation", result.stderr)
 
+    def test_single_star_is_singular(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            site = make_site(Path(tmp))
+            projects = (json.loads(f.read_text(encoding="utf-8"))
+                        for f in sorted((site / "content/projects").glob("*.json")))
+            repo_name = next(p["repo"] for p in projects if p.get("featured") and p.get("repo"))
+            path = site / "data/github.json"
+            data = json.loads(path.read_text(encoding="utf-8"))
+            for repo in data["repos"]:
+                if repo["full_name"] == repo_name:
+                    repo["stars"] = 1
+            path.write_text(json.dumps(data), encoding="utf-8")
+            self.assertEqual(run_build(site).returncode, 0)
+            self.assertIn("<strong>1</strong> star</span>",
+                          (site / "dist/index.html").read_text(encoding="utf-8"))
+            self.assertIn("<strong>1</strong> estrella</span>",
+                          (site / "dist/es/index.html").read_text(encoding="utf-8"))
+
     def test_release_build_succeeds(self):
         with tempfile.TemporaryDirectory() as tmp:
             site = make_site(Path(tmp))
