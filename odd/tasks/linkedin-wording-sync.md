@@ -43,7 +43,7 @@ Out of scope: layout, generator, publishing.
       `{years}` and paragraph 4 is already identical.
 - [x] S2 Career: International Security Networks, 2024 - present (approved).
 - [x] S3 Career: Cathedral Software (approved; adds the city and drops "confidential").
-- [ ] S4 Career: Mr. Milú (pending approval).
+- [x] S4 Career: Mr. Milú (approved).
 - [ ] S5 Career: International Security Networks, 2017 - 2018 (pending approval).
 - [ ] S6 Career: Universidad de Guantánamo (pending approval).
 - [ ] S7 Career: UEB (pending approval).
@@ -61,7 +61,8 @@ Wegow already matches.
   2 languages, 0 warnings; the new paragraph is present in both built pages. Commit `eea1377`.
 - S2: 22 tests, OK; release build with 0 warnings; new wording present in the built page.
 - S3: 22 tests, OK; release build with 0 warnings; the new place is present in the built page.
+- S4: 22 tests, OK; release build with 0 warnings; new wording present in the built page.
 
 ## Next step
 
-Show S4 (Mr. Milú) to the owner and wait for approval.
+Show S5 (International Security Networks, 2017 - 2018) to the owner and wait for approval.
