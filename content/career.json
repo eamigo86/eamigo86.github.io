@@ -67,8 +67,8 @@
       "end": 2024,
       "role": "Senior Backend Developer",
       "org": {
-        "en": "Cathedral Software · Remote",
-        "es": "Cathedral Software · Remoto"
+        "en": "Cathedral Software · Málaga, Spain (remote)",
+        "es": "Cathedral Software · Málaga, España (remoto)"
       },
       "tags": [
         "Python",
@@ -77,11 +77,11 @@
       ],
       "points": {
         "en": [
-          "Client: a global strategy consulting firm (confidential).",
-          "Built and maintained critical backend systems, with a focus on reliability, security and scalability."
+          "Client: a global strategy consulting firm.",
+          "Development and maintenance of critical backend systems, with a focus on reliability, security and scalability."
         ],
         "es": [
-          "Cliente: firma global de consultoría estratégica (confidencial).",
+          "Cliente: firma global de consultoría estratégica.",
           "Desarrollo y mantenimiento de sistemas backend críticos, con foco en fiabilidad, seguridad y escalabilidad."
         ]
       }
