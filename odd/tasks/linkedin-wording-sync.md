@@ -69,4 +69,5 @@ Wegow already matches.
 
 ## Next step
 
-The owner decides whether to merge `feat/linkedin-wording-sync` into `main` and publish.
+Merged into `main` on the owner's request. Pushing `main` and publishing with a tag remain the
+owner's decision.
