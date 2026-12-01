@@ -36,8 +36,8 @@
     "title": "Backend developer",
     "body": [
       "I am a backend developer with {years} years of experience, most of them building web services with Python, Django and GraphQL.",
-      "I started my career in Cuba, continued it in Spain and I am now based in Miami, Florida.",
-      "In open source I am the author of graphene-django-extras and graphene-django-subscriptions, and I am currently building django-graphex and dj-hyperview.",
+      "Over my career I have worked in very different environments, from internal systems for the public sector to SaaS platforms and projects for strategy consulting clients. That variety has given me a solid foundation in API design, service architecture and maintaining production systems. Drawing on that experience, I have made major contributions to the performance of the projects I have worked on.",
+      "In open source I am currently building django-graphex and dj-hyperview. Before that I created graphene-django-extras and graphene-django-subscriptions, two GraphQL libraries for Django that have been very well received by the community.",
       "My recent work also covers Rust and AI tooling: LLMs, RAG, agents and MCP."
     ],
     "figYears": "years of experience",
