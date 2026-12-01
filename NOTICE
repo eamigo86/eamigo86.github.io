@@ -1,0 +1,14 @@
+eamigo86.github.io
+Copyright 2026 Ernesto Pérez Amigo
+
+This product includes software developed by the author of
+toniferr/toniferr.github.io (https://github.com/toniferr/toniferr.github.io),
+licensed under the Apache License, Version 2.0.
+
+The static site generator (build.py), the page template, the stylesheet, the
+scripts and the bundled font files under src/ were imported from that project
+at upstream commit 9c352d3. Files changed after the import carry a notice at
+the top stating that they were modified.
+
+The personal content of the upstream author (texts, career history, portrait,
+project descriptions and GitHub snapshot) is not part of this repository.

@@ -1,0 +1,161 @@
+# Feature: personal-site
+
+Locator: `odd/tasks/personal-site.md` · Engram mirror topic: `odd/personal-site/tasks`
+
+## Objective
+
+Publish a personal site for Ernesto Pérez Amigo at `https://eamigo86.github.io/`, built from the
+static generator of `toniferr/toniferr.github.io` (Apache-2.0) and deployed to GitHub Pages by
+GitHub Actions.
+
+## Problem and why
+
+The upstream repo is one person's portfolio: their identity is in the content files and also
+hardcoded in the generator, it ships three languages (es, en, gl) and it has no tests. The site
+must carry only the new owner's data, in English (default) and Spanish, and must be safe to
+publish from CI.
+
+## Scope
+
+- New repository with fresh history. Upstream personal content (texts, photo, career, GitHub
+  snapshot, favicon initials) is never committed.
+- Generator adapted to two languages and to read identity from `content/profile.json`.
+- Content written from data the owner confirmed in chat on 2026-11-30.
+- Deploy workflow reused, with the test suite run before the build.
+
+Out of scope: redesign of the upstream visual style, custom domain, analytics, comments or forms.
+
+## Constraints
+
+- Python standard library only. No new dependencies, no package manager.
+- Apache-2.0: keep `LICENSE`, add `NOTICE`, mark modified upstream files.
+- Never publish a company name next to the headline role.
+- The contact email is stored split (`user` / `domain`) in `content/profile.json` only. Do not
+  write it in plain form anywhere else in the repo.
+- Every drafted text that the owner has not seen is listed under "Pending owner review".
+- Creating the GitHub repository, enabling Pages and pushing require explicit owner confirmation.
+
+## Engineering settings
+
+- TDD: enabled (source: owner's global agent configuration, strict mode). Observe RED before
+  implementation, then GREEN, then refactor.
+- Test runner: `python3 -m unittest discover -s tests -v` (defined by this feature; upstream has
+  no tests).
+- Receipt-driven review: off (decided by the owner's global setting, read on 2026-11-30). No
+  review lifecycle is started.
+- Delivery: single delivery. The remote does not exist yet, so no pull request is possible before
+  the first publication. Work lands as work-unit commits on `feat/personal-site`; merging to
+  `main` and pushing is the owner's decision (T7). Forecast is above 400 authored lines (content
+  files); accepted because this is a repository bootstrap.
+
+## Confirmed content (owner-approved)
+
+Profile
+- Name: Ernesto Pérez Amigo. Headline: Senior Backend Developer (no company).
+- Location: Miami, Florida, USA. Career start: 2010.
+- GitHub: `eamigo86`. LinkedIn: `https://www.linkedin.com/in/eamigo86/`.
+- Site URL: `https://eamigo86.github.io/`. Source repo: `eamigo86/eamigo86.github.io`.
+- Languages: `en` (default, site root) and `es` (`/es/`).
+- Photo: placeholder supplied by the owner (512x512), stored as `src/img/avatar.jpg`.
+
+Career (newest first). Overlapping dates are intentional.
+
+| # | Role | Organisation | Period | Place | Tags |
+|---|------|--------------|--------|-------|------|
+| 1 | Senior Backend Developer | International Security Networks | 2024 – present | West Palm Beach, Florida (hybrid) | Python, Django, REST, GraphQL |
+| 2 | Senior Backend Developer | Cathedral Software | 2022 – 2024 | Remote | Python, Django, REST |
+| 3 | Backend Python/Django Developer | Mr. Milú | 2019 – 2022 | Madrid, Spain | Python, Django, REST |
+| 4 | Backend Developer | Wegow | 2018 – 2019 | Madrid, Spain | Python, Django, REST |
+| 5 | Senior Backend Developer | International Security Networks | 2017 – 2018 | Remote (Móstoles, Madrid) | Python, Django, REST, GraphQL |
+| 6 | Software Developer and Lecturer | Universidad de Guantánamo | 2015 – 2018 | Guantánamo, Cuba | Django, Bootstrap |
+| 7 | IT Specialist | UEB de Investigación y Proyectos Hidráulicos Guantánamo | 2010 – 2015 | Guantánamo, Cuba | Django, Bootstrap |
+
+Career texts (es is the owner's wording; en was shown to the owner)
+
+1. Points:
+   - es: Diseño y mantengo las APIs REST/GraphQL de la plataforma ISN Suite con Python y Django.
+     en: I design and maintain the REST/GraphQL APIs of the ISN Suite platform with Python and Django.
+   - es: Migré features del monolito a microservicios (generación de reportes, búsqueda global, importación de datos), reduciendo el tiempo de respuesta en más del 70%.
+     en: Migrated monolith features to microservices (report generation, global search, data import), cutting response times by more than 70%.
+   - es: Implementé el pipeline de CI/CD con GitLab para automatizar despliegues y pruebas.
+     en: Set up the GitLab CI/CD pipeline to automate testing and deployments.
+2. Points:
+   - es: Cliente: firma global de consultoría estratégica (confidencial).
+     en: Client: a global strategy consulting firm (confidential).
+   - es: Desarrollo y mantenimiento de sistemas backend críticos, con foco en fiabilidad, seguridad y escalabilidad.
+     en: Built and maintained critical backend systems, with a focus on reliability, security and scalability.
+3. Points:
+   - es: Desarrollé y mantuve el sistema Leonardo247 (Django), siendo uno de los desarrolladores con mayor experiencia del equipo.
+     en: Built and maintained the Leonardo247 system (Django) as one of the most experienced developers on the team.
+   - es: Colaboré en el diseño de la arquitectura, la lógica de negocio y la evolución del sistema en producción.
+     en: Contributed to the architecture design, business logic and evolution of the system in production.
+4. Summary:
+   - es: Desarrollo backend en Django (Python): APIs, modelos de datos, lógica de negocio y mantenimiento de servicios en producción.
+     en: Backend development in Django (Python): APIs, data models, business logic and maintenance of production services.
+7. Summary:
+   - es: Desarrollé sistemas informáticos a medida para automatizar procesos clave de la empresa, mejorando la eficiencia operativa.
+     en: Built custom software to automate the company's key processes, improving operational efficiency.
+
+Education
+- Ingeniero en Ciencias Informáticas, Universidad de las Ciencias Informáticas, 2006 – 2011.
+
+Stack (order is significant)
+- Languages: Python, Rust, JavaScript, TypeScript
+- Backend and APIs: Django, FastAPI, Litestar, GraphQL, Pydantic, Graphene, Django Channels / WebSockets, PyO3, REST, SOAP / XML
+- Data: PostgreSQL, MySQL, MongoDB, SQLite, Supabase
+- AI: LLMs, RAG, Agents, MCP, Claude
+- Cloud and DevOps: Docker, Google Cloud, GitHub Actions, Prometheus · Grafana
+- Frontend and mobile: HTML, CSS, TailwindCSS, HTMX, Alpine.js, Datastar, React Native / Expo, Hyperview (server-driven UI)
+- Tools: Git, GitHub, GitLab, Jira
+- Practices (cross-cutting column): Clean/Hexagonal architecture, Testing/TDD
+
+Projects (owner may change the selection later)
+- Featured: `graphene-django-extras`, `graphene-django-subscriptions`, `django-graphex`
+  (related: `graphql-core-speedups`), `dj-hyperview` (reference app: `HyperTodo`).
+- Cards: `invoicehub`, `remitmatch`, `cube-solver-rust`.
+
+## Pending owner review
+
+Drafted by the agent, not yet approved. Nothing here may be published before the owner sees it.
+
+- Initials and short name used by the brand mark, favicon and sheet references.
+- Hero kicker, greeting and lead; "About" paragraphs; page title and meta description.
+- Career texts for entries 5 and 6 (reworded from LinkedIn) and the English degree name.
+- Open-source entries in the career timeline for the featured projects.
+- Hero architecture diagram.
+- Featured project write-ups, highlights, stack chips and diagrams.
+
+## Tasks
+
+- [ ] T1 Bootstrap repository: `LICENSE`, `NOTICE`, `.gitignore`, `.gitattributes`, `README.md`,
+      this document. Route: inline (mechanical files, no design decision).
+- [ ] T2 Import upstream generator verbatim: `build.py`, `src/template.html`, `src/css`, `src/js`,
+      `src/fonts`, `.github/workflows/deploy.yml`. Excluded: `content/`, `data/`, avatar, favicon,
+      README. Route: inline (mechanical copy).
+- [ ] T3 Adapt generator and load confirmed content: languages `en`/`es` with `en` at the root,
+      identity read from `profile.json`, test suite, profile, i18n, skills, career, avatar,
+      favicon. Route: delegated writer (2+ non-trivial files, reading prepares the write).
+- [ ] T4 Projects, hero diagram and GitHub snapshot. Route: delegated writer.
+- [ ] T5 CI/CD and docs: run tests before the build in the workflow, check pinned action
+      versions, final README. Route: inline.
+- [ ] T6 Local verification: release build, both languages, light and dark theme, mobile width.
+- [ ] T7 Publication (blocked on explicit owner confirmation): create public repo, set Pages
+      source to GitHub Actions, push, check the deployment.
+
+## Acceptance criteria
+
+- `python3 -m unittest discover -s tests -v` passes.
+- `python3 build.py --release` succeeds and writes `dist/index.html` (en) and
+  `dist/es/index.html`; no `dist/gl/`.
+- No upstream identity remains in the repo or in `dist/` (name, handles, initials, region,
+  university, URLs).
+- Canonical, hreflang, sitemap and Open Graph URLs point to `https://eamigo86.github.io/`.
+- The email never appears in plain form in generated HTML source.
+
+## Progress and evidence
+
+(updated as tasks close)
+
+## Next step
+
+T1.
