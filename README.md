@@ -1,4 +1,4 @@
-# Personal Website · Ernesto Pérez Amigo
+# Personal Website
 
 Source of the personal site of Ernesto Pérez Amigo, published at
 <https://eamigo86.github.io/>.
