@@ -279,8 +279,17 @@ Drafted by the agent, not yet approved. Nothing here may be published before the
   - Not verifiable locally: GitHub Actions semantics (tag filter syntax, tags fetched by checkout
     with `fetch-depth: 0`, `github.event_name` on scheduled runs). Verified by the first tag run.
 
+- T8 remote steps, done by the parent on the owner's request (2026-11-30):
+  - `github-pages` environment: tag rule `v*` added next to the branch rule `main`.
+  - Push of `main` at `42bbacb`: only the CI workflow ran (run 46556555026, success). No deploy
+    run started and the number of Pages deployments stayed at 1.
+  - Tag `v2026.11.01` created with `release.py` and pushed: deploy run 46556606279 succeeded
+    (tests, build, upload, deploy; the "latest release tag" step was skipped, as expected for a
+    tag push). Pages deployments: 2, the newest with ref `v2026.11.01`. `/` and `/es/` answer 200.
+  - Not exercised yet: the weekly schedule and the manual dispatch path, which check out the
+    latest tag.
+
 ## Next step
 
-Push `main`, allow tags `v*` in the `github-pages` environment, cut the first tag
-(`tag=$(python3 release.py) && git tag "$tag" && git push origin "$tag"`), verify the deployment.
-These remote steps are done by the parent.
+Owner reviews the live site. Pending owner answers: theme that follows the system with dark as
+the fallback; more items for the cross-cutting "Practices" list.
