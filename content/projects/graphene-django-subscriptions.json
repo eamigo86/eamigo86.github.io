@@ -9,20 +9,20 @@
     "es": "Suscripciones GraphQL sobre WebSockets para Graphene-Django, basadas en Django Channels. Obsoleto, ahora integrado en django-graphex."
   },
   "summary": {
-    "en": "A package from 2017 that brought GraphQL Subscription requests to `graphene-django` and delivered them to clients over WebSockets with Channels. The repository is now read-only: subscriptions were rewritten on Channels 4 and merged into [django-graphex](#project-django-graphex) as an optional extra.",
-    "es": "Un paquete de 2017 que llevó las peticiones Subscription de GraphQL a `graphene-django` y las entregaba a los clientes por WebSockets con Channels. El repositorio es ahora de solo lectura: las suscripciones se reescribieron sobre Channels 4 y se integraron en [django-graphex](#project-django-graphex) como extra opcional."
+    "en": "A package from 2017 that brought GraphQL Subscription requests to `graphene-django` and delivered them to clients over WebSockets with Channels. The repository is kept for historical reference only: subscriptions were rewritten on Channels 4 and merged into [django-graphex](#project-django-graphex) as an optional extra.",
+    "es": "Un paquete de 2017 que llevó las peticiones Subscription de GraphQL a `graphene-django` y las entregaba a los clientes por WebSockets con Channels. El repositorio se conserva solo como referencia histórica: las suscripciones se reescribieron sobre Channels 4 y se integraron en [django-graphex](#project-django-graphex) como extra opcional."
   },
   "highlights": {
     "en": [
       "Subscription requests for `graphene-django`, integrated with WebSockets through Channels.",
-      "Deprecated: the repository is kept read-only for reference.",
+      "Deprecated: kept for historical reference.",
       "The successor runs on Channels 4 with id-only or full-payload notifications and per-subscriber filtering.",
       "In django-graphex it is the optional `[subscriptions]` extra, so the base package never depends on `channels`."
     ],
     "es": [
       "Peticiones Subscription para `graphene-django`, integradas con WebSockets mediante Channels.",
-      "Obsoleto: el repositorio se mantiene de solo lectura como referencia.",
-      "El sucesor funciona sobre Channels 4, con notificaciones solo con el id o con la carga completa y filtrado por suscriptor.",
+      "Obsoleto: se conserva como referencia histórica.",
+      "El sucesor funciona sobre Channels 4, con notificaciones que incluyen solo el id o la carga completa, y filtrado por suscriptor.",
       "En django-graphex es el extra opcional `[subscriptions]`, de modo que el paquete base nunca depende de `channels`."
     ]
   },

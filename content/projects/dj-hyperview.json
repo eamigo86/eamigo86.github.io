@@ -16,13 +16,13 @@
     "en": [
       "Screens stay in the consumer project: ordered template sources, with filesystem, database and custom backends.",
       "Live publication: edit validated templates in Django admin and serve them on the next request.",
-      "Fail-closed validation: XML safety, resource limits and XSD 1.1 validation against the Hyperview 0.111.0 schema.",
+      "Fail-closed validation: XML safety, resource limits and XSD 1.1 validation against a corrected Hyperview 0.111.0 schema.",
       "Opt-in cache with generation-based invalidation, and optional Redis-backed SSE hints for realtime refresh."
     ],
     "es": [
       "Las pantallas permanecen en el proyecto consumidor: fuentes de plantillas ordenadas, con backends de sistema de archivos, base de datos y personalizados.",
       "Publicación en vivo: edita plantillas validadas en el admin de Django y sírvelas en la siguiente petición.",
-      "Validación que falla de forma segura: seguridad XML, límites de recursos y validación XSD 1.1 con el esquema de Hyperview 0.111.0.",
+      "Validación que falla de forma segura: seguridad XML, límites de recursos y validación XSD 1.1 con un esquema corregido de Hyperview 0.111.0.",
       "Caché opcional con invalidación por generaciones y avisos SSE opcionales con Redis para refrescar en tiempo real."
     ]
   },
@@ -122,8 +122,8 @@
         "kind": "external",
         "label": "Cache",
         "sub": {
-          "en": "Redis (optional)",
-          "es": "Redis (opcional)"
+          "en": "Django cache",
+          "es": "Caché de Django"
         }
       }
     ],

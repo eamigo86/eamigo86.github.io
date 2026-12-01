@@ -22,9 +22,9 @@
     ],
     "es": [
       "Tipos y mutaciones basados en el modelo, validados con Pydantic v2 y persistidos con el ORM de Django.",
-      "Un único argumento `filter:` anidado con `and` / `or` / `not` y lookups por campo.",
+      "Un único argumento `filter:` anidado con `and` / `or` / `not` y filtros por campo (lookups).",
       "Paginación limit/offset, por páginas y por cursor (keyset) con una forma uniforme `results` / `totalCount`, y un optimizador automático de N+1.",
-      "Clases de permisos, límites de profundidad y de coste, y `only_fields` / `exclude_fields` como frontera de seguridad.",
+      "Clases de permisos, límites de profundidad y de costo, y `only_fields` / `exclude_fields` como límite de seguridad.",
       "Extra opcional `[subscriptions]` para GraphQL en tiempo real sobre Django Channels 4."
     ]
   },
