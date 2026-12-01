@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://eamigo86.github.io/"
 # Identity of the upstream project this generator was imported from: must never reach the output.
-FORBIDDEN = ["toniferr", "Ferreiro", "TF-DWG", "Galicia", "Vigo", "antonio-ferreiro"]
+FORBIDDEN = ["toniferr", "Ferreiro", "Couto", "TF-DWG", "Galicia", "Vigo", "antonio-ferreiro"]
 # Files that may mention the upstream project (attribution) and this test's own list.
 ALLOWED = ("NOTICE", "README.md", "odd/", "tests/")
 
@@ -41,6 +41,20 @@ def read_text_files(base: Path):
                 yield f, f.read_text(encoding="utf-8")
             except UnicodeDecodeError:
                 continue  # fonts, images
+
+
+def tracked_text_files():
+    """Text files git tracks or would track, as (relative path, text). Empty outside a git checkout."""
+    listing = subprocess.run(["git", "ls-files", "--cached", "--others", "--exclude-standard"],
+                             cwd=ROOT, capture_output=True, text=True)
+    for rel in listing.stdout.split() if listing.returncode == 0 else []:
+        f = ROOT / rel
+        if not f.is_file():
+            continue
+        try:
+            yield rel, f.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            continue  # fonts, images
 
 
 class BuildTest(unittest.TestCase):
@@ -100,18 +114,16 @@ class BuildTest(unittest.TestCase):
         leaks = []
         for f, text in read_text_files(self.dist):
             leaks += [f"{f.relative_to(self.dist)}: {w}" for w in FORBIDDEN if w.lower() in text.lower()]
-        tracked = subprocess.run(["git", "ls-files", "--cached", "--others", "--exclude-standard"], cwd=ROOT, capture_output=True, text=True)
-        if tracked.returncode == 0:
-            for rel in tracked.stdout.split():
-                f = ROOT / rel
-                if rel.startswith(ALLOWED) or not f.is_file():
-                    continue
-                try:
-                    text = f.read_text(encoding="utf-8")
-                except UnicodeDecodeError:
-                    continue
+        for rel, text in tracked_text_files():
+            if not rel.startswith(ALLOWED):
                 leaks += [f"{rel}: {w}" for w in FORBIDDEN if w.lower() in text.lower()]
         self.assertEqual(leaks, [])
+
+    def test_email_is_never_written_joined(self):
+        """The address lives split in profile.json only, so scrapers of the repo do not get it."""
+        email = self.profile["email"]
+        joined = f'{email["user"]}@{email["domain"]}'
+        self.assertEqual([rel for rel, text in tracked_text_files() if joined in text], [])
 
     def test_email_is_obfuscated(self):
         email = self.profile["email"]
