@@ -44,7 +44,7 @@ Out of scope: layout, generator, publishing.
 - [x] S2 Career: International Security Networks, 2024 - present (approved).
 - [x] S3 Career: Cathedral Software (approved; adds the city and drops "confidential").
 - [x] S4 Career: Mr. Milú (approved).
-- [ ] S5 Career: International Security Networks, 2017 - 2018 (pending approval).
+- [x] S5 Career: International Security Networks, 2017 - 2018 (approved).
 - [ ] S6 Career: Universidad de Guantánamo (pending approval).
 - [ ] S7 Career: UEB (pending approval).
 
@@ -62,7 +62,8 @@ Wegow already matches.
 - S2: 22 tests, OK; release build with 0 warnings; new wording present in the built page.
 - S3: 22 tests, OK; release build with 0 warnings; the new place is present in the built page.
 - S4: 22 tests, OK; release build with 0 warnings; new wording present in the built page.
+- S5: 22 tests, OK; release build with 0 warnings; new wording present in the built page.
 
 ## Next step
 
-Show S5 (International Security Networks, 2017 - 2018) to the owner and wait for approval.
+Show S6 (Universidad de Guantánamo) to the owner and wait for approval.

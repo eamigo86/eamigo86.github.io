@@ -146,8 +146,8 @@
         "GraphQL"
       ],
       "summary": {
-        "en": "Specialized in web services development with GraphQL, Python and Django.",
-        "es": "Especializado en el desarrollo de servicios web con GraphQL, Python y Django."
+        "en": "End-to-end development of the backend and GraphQL API of the ISN Suite platform (Django).",
+        "es": "Desarrollo completo del backend y de la API GraphQL de la plataforma ISN Suite (Django)."
       }
     },
     {
