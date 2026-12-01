@@ -187,8 +187,8 @@ Drafted by the agent, not yet approved. Nothing here may be published before the
 
 ## Progress and evidence
 
-- T1 closed: commit `e1dac12`. T2 closed: commit `605e5d7`.
-- T3 closed: commit `4fa2d20` (generator, content, tests). Route: delegated writer, strict TDD.
+- T1 closed: commit `774614c`. T2 closed: commit `88e59b4`.
+- T3 closed: commit `9518a65` (generator, content, tests). Route: delegated writer, strict TDD.
   - RED 1: `python3 -m unittest discover -s tests` with no `content/`: setUpClass error
     (FileNotFoundError content). RED 2: with content but the unmodified generator: 8 of 8 tests
     failed (build crashed on missing `content/i18n/gl.json`; `test_no_upstream_identity` listed
@@ -205,7 +205,7 @@ Drafted by the agent, not yet approved. Nothing here may be published before the
     name the upstream repo (the identity check forbids it); NOTICE carries the attribution.
     `github.exclude` stays `[]`: the profile repo `eamigo86` has no code bytes and forks are
     skipped by the generator.
-- T4 closed: commit `0f721af` (content only). Route: delegated writer. Sources: public READMEs of the
+- T4 closed: commit `01910a4` (content only). Route: delegated writer. Sources: public READMEs of the
   owner's repos fetched unauthenticated from raw.githubusercontent.com (including
   `graphql-core-speedups`, `invoicehub`, `remitmatch`, `cube-solver-rust`), plus `data/github.json`.
   - `python3 -m unittest discover -s tests -v`: 8 tests, OK.
@@ -217,16 +217,16 @@ Drafted by the agent, not yet approved. Nothing here may be published before the
     in the project README or is in `data/github.json`. Not confirmed by a live request.
   - `graphql-core-speedups` is a `related` link of django-graphex.
 
-- T5 closed: commits `dcdfe98` (tests run before the build in the workflow), `37e0971` (README),
-  `07eba5b` and `e6be46b` (ignore rules). Route: inline.
+- T5 closed: commits `ad6e32e` (tests run before the build in the workflow), `d686870` (README),
+  `696ec91` and `f4cc82e` (ignore rules). Route: inline.
   - Pinned actions checked with `git ls-remote --tags`: checkout v7.0.1, configure-pages v6.0.0,
     upload-pages-artifact v5.0.0 and deploy-pages v5.0.1 all resolve to the pinned commits.
-- Independent verification of T3 (read-only agent, committed tree `a17f83f`): no blocker. Risk tier
+- Independent verification of T3 (read-only agent, committed tree `72303e7`): no blocker. Risk tier
   from `gentle-ai review assess`: high (process boundary in `build.py`), review mode off, so no review
-  lifecycle was started. Findings applied: `4d2dcdc` (test that the email is never written joined;
+  lifecycle was started. Findings applied: `e5b8044` (test that the email is never written joined;
   RED observed with a probe file, `AssertionError: Lists differ: ['leak_probe.txt'] != []`, then
-  GREEN, 9 tests), `060516e` (favicon origin note). Findings left to the owner: see "Open decisions
-  before publication". Not verified independently: the T4 content commit `0f721af`.
+  GREEN, 9 tests), `0b9ff1b` (favicon origin note). Findings left to the owner: see "Open decisions
+  before publication". Not verified independently: the T4 content commit `01910a4`.
 - T6 closed with limits. `python3 build.py --serve` previewed in the app browser: English and
   Spanish pages render, no console errors, no horizontal overflow at 375 px, theme toggle switches
   to dark. `python3 -m unittest discover -s tests`: 9 tests, OK. `python3 build.py --release`:
@@ -234,15 +234,15 @@ Drafted by the agent, not yet approved. Nothing here may be published before the
   was hidden and its reveal animations were paused); the owner reviews the preview.
 
 - Owner round on 2026-11-30 (after the first preview):
-  - Hero lead reworded with the owner's wording, both languages: commit `1a77f51`. Approved text.
+  - Hero lead reworded with the owner's wording, both languages: commit `800c865`. Approved text.
   - Font licence texts: the owner decided not to add them for now.
   - External links: all 11 URLs in `content/` answer 200 (GitHub, both docs sites, both PyPI pages,
     LinkedIn). The site root answers 404 until the first publication.
-  - "1 star" singular on project cards: commit `88a24a6`. RED observed
+  - "1 star" singular on project cards: commit `d797056`. RED observed
     (`'<strong>1</strong> star</span>' not found`), then GREEN, 10 tests.
   - Independent fact check of the project write-ups and `oss` entries against fresh copies of the
     READMEs and manifests: nothing wrong, unsupported or outdated. Overstated wording fixed in
-    commit `1b95401` ("read-only" for repositories that are not archived, the dj-hyperview schema
+    commit `0fb4943` ("read-only" for repositories that are not archived, the dj-hyperview schema
     is a corrected one, cache label), plus four Spanish phrases. Left as is: the `executor` label
     of the graphql-core node, and the historical `channels-api` dependency of the 2017 package.
   - Existing public commits of the owner (graphene-django-extras, django-graphex) already use the
