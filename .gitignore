@@ -5,3 +5,6 @@ __pycache__/
 Thumbs.db
 .vscode/
 .idea/
+
+# Local agent tooling cache
+.atl/
