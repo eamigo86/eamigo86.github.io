@@ -8,3 +8,6 @@ Thumbs.db
 
 # Local agent tooling cache
 .atl/
+
+# Local preview configuration
+.claude/
