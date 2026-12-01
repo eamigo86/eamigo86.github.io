@@ -67,9 +67,3 @@ published tag. Local builds show the build year and month instead.
 Repository settings: **Settings → Pages → Source** must be **GitHub Actions**,
 and the `github-pages` environment must allow deployments from tags matching
 `v*`.
-
-## Credits
-
-The site generator is based on
-[toniferr/toniferr.github.io](https://github.com/toniferr/toniferr.github.io),
-licensed under Apache-2.0. See [NOTICE](NOTICE) and [LICENSE](LICENSE).
