@@ -134,8 +134,27 @@ Drafted by the agent, not yet approved. Nothing here may be published before the
   described as deprecated and succeeded by django-graphex, as their READMEs state.
 - Spanish translations of the confirmed career texts that were not in the owner's wording
   (entries 5 and 6, degree name) and of the entry places ("Madrid, España", "Remoto", "híbrido").
-- English "Senior Backend Developer" kept as role in both languages for entries 1 to 5.
-- Hero architecture diagram.
+- Role titles kept in English in both languages for entries 1 to 5; Spanish role names of
+  entry 6 ("Desarrollador de software y profesor") and entry 7 ("Especialista en TI").
+- Entry 6 wording, taken from the owner's LinkedIn: "Infotechnology group", "Doctoral Training
+  School", "Faculty of Computer Engineering".
+- Spanish stack labels and items in `content/skills.json` ("Lenguajes", "Backend y APIs", "Datos",
+  "IA", "Cloud y DevOps", "Frontend y móvil", "Herramientas", "Prácticas", "Agentes",
+  "Arquitectura Clean/Hexagonal", "Hyperview (UI dirigida por el servidor)").
+- Spanish location "Miami, Florida, EE. UU."; JSON-LD address (Florida / US) and `alumniOf`.
+- About sentence "most of them building web services with Python, Django and GraphQL".
+- Whether the two deprecated 2017 packages stay featured first, ahead of django-graphex.
+
+## Open decisions before publication (owner)
+
+- Commit metadata: every local commit carries the owner's git author email. A push publishes it,
+  although the site itself only shows the address obfuscated. Options: accept it, or switch to a
+  GitHub noreply address and rewrite the local commits before the first push.
+- Font licences: `src/fonts` ships Inter, Space Grotesk and JetBrains Mono as imported from
+  upstream, with no licence text. They are believed to be SIL OFL 1.1 (not verified against these
+  files), which asks for the licence to travel with the fonts. Fetching the licence files from the
+  font projects needs the owner's permission.
+- Scheduled workflow: GitHub disables schedules in repositories with no activity for 60 days.
 
 ## Tasks
 
@@ -149,9 +168,9 @@ Drafted by the agent, not yet approved. Nothing here may be published before the
       favicon. Route: delegated writer (2+ non-trivial files, reading prepares the write).
 - [x] T4 Projects, `oss` career entries and project diagrams (hero diagram and GitHub snapshot were
       already done in T3 and left untouched). Route: delegated writer.
-- [ ] T5 CI/CD and docs: run tests before the build in the workflow, check pinned action
+- [x] T5 CI/CD and docs: run tests before the build in the workflow, check pinned action
       versions, final README. Route: inline.
-- [ ] T6 Local verification: release build, both languages, light and dark theme, mobile width.
+- [x] T6 Local verification: release build, both languages, light and dark theme, mobile width.
 - [ ] T7 Publication (blocked on explicit owner confirmation): create public repo, set Pages
       source to GitHub Actions, push, check the deployment.
 
@@ -197,6 +216,23 @@ Drafted by the agent, not yet approved. Nothing here may be published before the
     in the project README or is in `data/github.json`. Not confirmed by a live request.
   - `graphql-core-speedups` is a `related` link of django-graphex.
 
+- T5 closed: commits `dcdfe98` (tests run before the build in the workflow), `37e0971` (README),
+  `07eba5b` and `e6be46b` (ignore rules). Route: inline.
+  - Pinned actions checked with `git ls-remote --tags`: checkout v7.0.1, configure-pages v6.0.0,
+    upload-pages-artifact v5.0.0 and deploy-pages v5.0.1 all resolve to the pinned commits.
+- Independent verification of T3 (read-only agent, committed tree `a17f83f`): no blocker. Risk tier
+  from `gentle-ai review assess`: high (process boundary in `build.py`), review mode off, so no review
+  lifecycle was started. Findings applied: `4d2dcdc` (test that the email is never written joined;
+  RED observed with a probe file, `AssertionError: Lists differ: ['leak_probe.txt'] != []`, then
+  GREEN, 9 tests), `060516e` (favicon origin note). Findings left to the owner: see "Open decisions
+  before publication". Not verified independently: the T4 content commit `0f721af`.
+- T6 closed with limits. `python3 build.py --serve` previewed in the app browser: English and
+  Spanish pages render, no console errors, no horizontal overflow at 375 px, theme toggle switches
+  to dark. `python3 -m unittest discover -s tests`: 9 tests, OK. `python3 build.py --release`:
+  0 warnings. Not done: a full visual pass of every section (screenshots were taken while the pane
+  was hidden and its reveal animations were paused); the owner reviews the preview.
+
 ## Next step
 
-T5: CI/CD and docs (tests before the build in the workflow, pinned action versions, final README).
+Owner review of the items under "Pending owner review" and "Open decisions before publication",
+then T7 (publication) on explicit confirmation.
