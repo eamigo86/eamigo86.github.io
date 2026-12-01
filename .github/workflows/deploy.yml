@@ -42,8 +42,11 @@ jobs:
       - name: Run tests
         run: python3 -m unittest discover -s tests -v
 
+      # The page shows the release tag as its revision; fail if HEAD is not exactly on a tag.
       - name: Build site
-        run: python3 build.py --release --refresh-github
+        run: |
+          rev=$(git describe --tags --exact-match)
+          python3 build.py --release --refresh-github --rev "$rev"
         env:
           GITHUB_TOKEN: ${{ github.token }}
 

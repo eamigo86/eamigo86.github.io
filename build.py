@@ -411,7 +411,7 @@ def section_head(c: dict, sid: str, no: int, ui: dict, title: str, intro: str | 
             f'<p class="sheet-label"><span class="sheet-no">{no:02d}</span><span>{esc(label)}</span></p>'
             f'<h2 id="{sid}-h">{md(title)}</h2>'
             + (f'<p class="sheet-intro">{md(intro)}</p>' if intro else "")
-            + f'<span class="sheet-ref" aria-hidden="true">{c["profile"]["initials"]}-DWG-{no:02d} · REV {dt.date.today():%y.%m}</span>'
+            + f'<span class="sheet-ref" aria-hidden="true">{c["profile"]["initials"]}-DWG-{no:02d} · REV {esc(c["rev"][2:])}</span>'
             f'</header>')
 
 
@@ -516,7 +516,7 @@ def render_hero(c: dict, lang: str, ui: dict) -> str:
     <div><dt>{esc(t['project'])}</dt><dd>{esc(t['projectValue'])}</dd></div>
     <div><dt>{esc(t['author'])}</dt><dd>{esc(p['name'])}</dd></div>
     <div><dt>{esc(t['scale'])}</dt><dd>1:1</dd></div>
-    <div><dt>{esc(t['rev'])}</dt><dd>{dt.date.today():%Y.%m}</dd></div>
+    <div><dt>{esc(t['rev'])}</dt><dd>{esc(c['rev'])}</dd></div>
     <div><dt>{esc(t['sheet'])}</dt><dd>01 / 06</dd></div>
   </dl>
   <a class="scroll-cue" href="#about" aria-label="{esc(h['scroll'])}"><span aria-hidden="true"></span></a>
@@ -964,6 +964,8 @@ def build(args) -> None:
         for e in errors:
             print(f"  x {e}", file=sys.stderr)
         raise SystemExit(f"{len(errors)} content error(s)")
+    # Revision printed on the page: the release tag when publishing, else the build year and month.
+    content["rev"] = (args.rev or f"{dt.date.today():%Y.%m}").removeprefix("v")
     gh = load_github(args.refresh_github, args.release, content["profile"]["github"]["user"])
     assign_language_slots(gh, set(content["profile"]["github"]["exclude"]))
 
@@ -1015,6 +1017,7 @@ def main() -> None:
     ap.add_argument("--refresh-github", action="store_true", help="fetch fresh data from the GitHub API")
     ap.add_argument("--release", action="store_true", help="strict mode for publishing")
     ap.add_argument("--base", default="/", help="URL path the site is served from (default: /)")
+    ap.add_argument("--rev", help="release tag shown as the page revision, e.g. v2026.11.02 (default: build year and month)")
     ap.add_argument("--serve", action="store_true", help="serve dist/ after building")
     ap.add_argument("--port", type=int, default=8000)
     args = ap.parse_args()

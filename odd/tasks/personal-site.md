@@ -302,6 +302,13 @@ Drafted by the agent, not yet approved. Nothing here may be published before the
     choice survives system changes and reloads, toggling back to the system theme removes it; no
     console errors. Without JavaScript the page is dark, not system-following.
 
+- Revision shown on the page (owner request, 2026-11-30): the title block and the section
+  references print the release tag (`--rev`, passed by the deploy workflow from
+  `git describe --tags --exact-match`) instead of the build date, which had drifted from the tag
+  (page said 2026.12 while the tag was v2026.11.02, because CI builds in UTC). Route: inline.
+  RED observed (build exit 2 on the unknown `--rev`; workflow guard failed), then GREEN.
+  The tag path is proven only by the next real release.
+
 ## Next step
 
 Owner reviews and publishes with a new tag when ready

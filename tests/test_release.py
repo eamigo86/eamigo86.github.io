@@ -41,6 +41,11 @@ class WorkflowGuards(unittest.TestCase):
         self.assertRegex(text, r"tags:\s*[\[-]?\s*[\"']?v\[0-9\]\+")
         self.assertNotIn("branches:", text)
 
+    def test_deploy_stamps_the_release_tag(self):
+        text = self.read("deploy.yml")
+        self.assertIn("git describe --tags --exact-match", text)
+        self.assertIn('--rev "$rev"', text)
+
     def test_ci_never_publishes(self):
         text = self.read("ci.yml")
         self.assertNotIn("deploy-pages", text)

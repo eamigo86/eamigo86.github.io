@@ -20,7 +20,9 @@ Changes made to the imported files (Apache-2.0 section 4(b)):
   prefix, address, alma mater, LinkedIn handle) is read from
   content/profile.json instead of being hardcoded; "worksFor" in the JSON-LD
   is optional; validation rejects unconfigured languages; the {years}
-  placeholder is available in the about text.
+  placeholder is available in the about text; the revision printed on the
+  page is the release tag passed with --rev; contact profile links open in a
+  new tab.
 - .github/workflows/deploy.yml: the test suite runs before the build; deployment
   is triggered by version tags (vYYYY.MM.NN) instead of pushes to main, and the
   weekly and manual runs republish the latest tag.

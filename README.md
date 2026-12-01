@@ -65,6 +65,9 @@ pushes one. The same workflow also runs once a week and on manual dispatch: both
 republish the latest release tag with fresh GitHub data, never untagged commits,
 and fail if no tag exists yet.
 
+The revision printed on the page (title block and section references) is the
+published tag. Local builds show the build year and month instead.
+
 Repository settings: **Settings → Pages → Source** must be **GitHub Actions**,
 and the `github-pages` environment must allow deployments from tags matching
 `v*`.

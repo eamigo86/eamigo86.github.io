@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -133,6 +134,16 @@ class BuildTest(unittest.TestCase):
             self.assertNotIn(joined, html)
             self.assertNotIn("mailto:", html)
             self.assertIn(f'data-u="{email["user"]}"', html)
+
+    def test_revision_is_the_release_tag_when_given(self):
+        # Without --rev the revision is the build year and month.
+        self.assertIn(f"REV {date.today():%y.%m}<", self.page("index.html"))
+        with tempfile.TemporaryDirectory() as tmp:
+            site = make_site(Path(tmp))
+            self.assertEqual(run_build(site, "--rev", "v2026.11.02").returncode, 0)
+            html = (site / "dist/index.html").read_text(encoding="utf-8")
+            self.assertIn("<dd>2026.11.02</dd>", html)
+            self.assertIn("REV 26.11.02<", html)
 
     def test_theme_follows_the_system_and_falls_back_to_dark(self):
         script = (self.dist / "assets/js/theme.js").read_text(encoding="utf-8")
