@@ -3,11 +3,11 @@
   "repo": "eamigo86/remitmatch",
   "title": "remitmatch",
   "tagline": {
-    "en": "Match bank payments to open invoices (1:1, 1:N, N:1) with explainable scores. Rust core, Python API.",
-    "es": "Concilia pagos bancarios con facturas abiertas (1:1, 1:N, N:1) con puntuaciones explicables. Núcleo en Rust, API en Python."
+    "en": "Match bank payments to open invoices, including split and grouped payments, with a score that explains every match. Python library with a Rust core.",
+    "es": "Concilia pagos bancarios con facturas abiertas, incluidos los pagos divididos y agrupados, con una puntuación que explica cada coincidencia. Biblioteca de Python con núcleo en Rust."
   },
   "summary": {
-    "en": "Match bank payments to open invoices (1:1, 1:N, N:1) with explainable scores. Rust core, Python API.",
-    "es": "Concilia pagos bancarios con facturas abiertas (1:1, 1:N, N:1) con puntuaciones explicables. Núcleo en Rust, API en Python."
+    "en": "A Python library with a Rust (PyO3) core that matches payments to invoices 1:1, 1:N and N:1. Ambiguous cases are flagged instead of silently resolved, and amounts are exact integers. It is in alpha (0.1.0a6 at the time of writing).",
+    "es": "Una biblioteca de Python con núcleo en Rust (PyO3) que concilia pagos con facturas 1:1, 1:N y N:1. Los casos ambiguos se marcan en lugar de resolverse en silencio y los importes son enteros exactos. Está en alfa (0.1.0a6 en el momento de escribir esto)."
   }
 }

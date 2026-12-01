@@ -5,11 +5,109 @@
   "repo": "eamigo86/graphene-django-extras",
   "title": "graphene-django-extras",
   "tagline": {
-    "en": "Extras functionalities for Graphene-Django",
-    "es": "Funcionalidades extra para Graphene-Django"
+    "en": "Pagination, filtering, serializer mutations and directives for Graphene-Django. Deprecated, succeeded by django-graphex.",
+    "es": "Paginación, filtrado, mutaciones con serializers y directivas para Graphene-Django. Obsoleto, sustituido por django-graphex."
   },
   "summary": {
-    "en": "Extras functionalities for Graphene-Django",
-    "es": "Funcionalidades extra para Graphene-Django"
+    "en": "An open-source library I started in 2017 that added pagination, filtering, DRF-serializer mutations and directives on top of `graphene-django`. The repository is now read-only: I rewrote and renamed the project as [django-graphex](#project-django-graphex), which keeps the same ideas without DRF or `graphene-django`.",
+    "es": "Una biblioteca open source que empecé en 2017 y que añadía paginación, filtrado, mutaciones con serializers de DRF y directivas sobre `graphene-django`. El repositorio es ahora de solo lectura: reescribí y renombré el proyecto como [django-graphex](#project-django-graphex), que conserva las mismas ideas sin DRF ni `graphene-django`."
+  },
+  "highlights": {
+    "en": [
+      "Pagination, filtering and directives layered on top of `graphene-django`.",
+      "Mutations built from DRF serializers.",
+      "Deprecated: the repository is kept read-only for reference, with a migration guide in django-graphex.",
+      "The successor adds automatic N+1 optimization, three pagination strategies and a uniform nested-list shape."
+    ],
+    "es": [
+      "Paginación, filtrado y directivas sobre `graphene-django`.",
+      "Mutaciones construidas a partir de serializers de DRF.",
+      "Obsoleto: el repositorio se mantiene de solo lectura como referencia, con una guía de migración en django-graphex.",
+      "El sucesor añade optimización automática de N+1, tres estrategias de paginación y una forma uniforme para listas anidadas."
+    ]
+  },
+  "stack": [
+    "Python",
+    "Django",
+    "GraphQL",
+    "Graphene",
+    "Django REST framework"
+  ],
+  "related": [
+    "eamigo86/django-graphex"
+  ],
+  "diagram": {
+    "cols": 38,
+    "rows": 10,
+    "nodes": [
+      {
+        "id": "client",
+        "x": 0,
+        "y": 1,
+        "w": 8,
+        "kind": "browser",
+        "label": "Client",
+        "sub": "GraphQL"
+      },
+      {
+        "id": "view",
+        "x": 13,
+        "y": 1,
+        "w": 9,
+        "kind": "controller",
+        "label": "GraphQL view",
+        "sub": "graphene-django"
+      },
+      {
+        "id": "extras",
+        "x": 26,
+        "y": 1,
+        "w": 11,
+        "kind": "service",
+        "label": "graphene-django-extras",
+        "sub": {
+          "en": "pagination · filters",
+          "es": "paginación · filtros"
+        },
+        "accent": true
+      },
+      {
+        "id": "drf",
+        "x": 13,
+        "y": 6,
+        "w": 9,
+        "kind": "doc",
+        "label": "Serializers",
+        "sub": "DRF"
+      },
+      {
+        "id": "models",
+        "x": 26,
+        "y": 6,
+        "w": 11,
+        "kind": "db",
+        "label": "Django models",
+        "sub": "ORM"
+      }
+    ],
+    "edges": [
+      {
+        "from": "client",
+        "to": "view",
+        "label": "query"
+      },
+      {
+        "from": "view",
+        "to": "extras"
+      },
+      {
+        "from": "extras",
+        "to": "drf"
+      },
+      {
+        "from": "extras",
+        "to": "models"
+      }
+    ]
   }
 }

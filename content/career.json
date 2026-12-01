@@ -2,6 +2,38 @@
   "_comment": "Entries render top to bottom in this order (newest first). track: work | oss | edu. Optional \"points\" renders as a bullet list. Entries with \"draft\": true show a badge locally and make `build.py --release` fail, so nothing unfinished gets published.",
   "entries": [
     {
+      "track": "oss",
+      "start": 2026,
+      "current": true,
+      "role": "dj-hyperview",
+      "link": "https://github.com/eamigo86/dj-hyperview",
+      "summary": {
+        "en": "A Django package for server-driven Hyperview mobile apps, with filesystem and database templates, validation and caching.",
+        "es": "Un paquete de Django para apps móviles Hyperview dirigidas por el servidor, con plantillas en archivos o base de datos, validación y caché."
+      },
+      "tags": [
+        "Python",
+        "Django",
+        "Hyperview"
+      ]
+    },
+    {
+      "track": "oss",
+      "start": 2026,
+      "current": true,
+      "role": "django-graphex",
+      "link": "https://github.com/eamigo86/django-graphex",
+      "summary": {
+        "en": "GraphQL for Django on graphql-core and Pydantic: the rewrite and successor of my 2017 Graphene packages.",
+        "es": "GraphQL para Django sobre graphql-core y Pydantic: la reescritura y sucesora de mis paquetes Graphene de 2017."
+      },
+      "tags": [
+        "Python",
+        "Django",
+        "GraphQL"
+      ]
+    },
+    {
       "track": "work",
       "start": 2024,
       "current": true,
@@ -117,6 +149,36 @@
         "en": "Specialized in web services development with GraphQL, Python and Django.",
         "es": "Especializado en el desarrollo de servicios web con GraphQL, Python y Django."
       }
+    },
+    {
+      "track": "oss",
+      "start": 2017,
+      "role": "graphene-django-subscriptions",
+      "link": "https://github.com/eamigo86/graphene-django-subscriptions",
+      "summary": {
+        "en": "GraphQL subscriptions over WebSockets with Django Channels; deprecated, now an extra of django-graphex.",
+        "es": "Suscripciones GraphQL sobre WebSockets con Django Channels; obsoleto, ahora un extra de django-graphex."
+      },
+      "tags": [
+        "Python",
+        "Django",
+        "Channels"
+      ]
+    },
+    {
+      "track": "oss",
+      "start": 2017,
+      "role": "graphene-django-extras",
+      "link": "https://github.com/eamigo86/graphene-django-extras",
+      "summary": {
+        "en": "Pagination, filtering and directives for Graphene-Django; deprecated, succeeded by django-graphex.",
+        "es": "Paginación, filtrado y directivas para Graphene-Django; obsoleto, sustituido por django-graphex."
+      },
+      "tags": [
+        "Python",
+        "Django",
+        "GraphQL"
+      ]
     },
     {
       "track": "work",

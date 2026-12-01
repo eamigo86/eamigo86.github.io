@@ -3,11 +3,11 @@
   "repo": "eamigo86/invoicehub",
   "title": "invoicehub",
   "tagline": {
-    "en": "Multi-tenant invoicing SaaS in Django: invoices, PDFs, bank reconciliation and an AI assistant.",
-    "es": "SaaS multiinquilino de facturación en Django: facturas, PDF, conciliación bancaria y un asistente de IA."
+    "en": "Multi-tenant invoicing for small businesses: invoices, PDFs and bank reconciliation, with each company's data isolated by PostgreSQL Row-Level Security.",
+    "es": "Facturación multiinquilino para pequeños negocios: facturas, PDF y conciliación bancaria, con los datos de cada empresa aislados mediante Row-Level Security de PostgreSQL."
   },
   "summary": {
-    "en": "Multi-tenant invoicing SaaS in Django: invoices, PDFs, bank reconciliation and an AI assistant.",
-    "es": "SaaS multiinquilino de facturación en Django: facturas, PDF, conciliación bancaria y un asistente de IA."
+    "en": "A Django monolith with an HTMX interface and a Celery worker for PDFs, imports and email, where every query is scoped by the application and by PostgreSQL Row-Level Security. Bank statements are reconciled with remitmatch. The GraphQL API, the MCP server and the AI assistant are planned.",
+    "es": "Un monolito Django con interfaz HTMX y un worker de Celery para PDF, importaciones y correo, donde cada consulta se acota en la aplicación y con Row-Level Security de PostgreSQL. Los extractos bancarios se concilian con remitmatch. La API GraphQL, el servidor MCP y el asistente de IA están planificados."
   }
 }

@@ -3,11 +3,11 @@
   "repo": "eamigo86/cube-solver-rust",
   "title": "cube-solver-rust",
   "tagline": {
-    "en": "Scan a Rubik's cube with your webcam and get the solution, step by step on an animated 3D cube.",
-    "es": "Escanea un cubo de Rubik con tu webcam y obtén la solución, paso a paso sobre un cubo 3D animado."
+    "en": "Scan a Rubik's cube with your webcam and follow the solution as notation or step by step on an animated 3D cube.",
+    "es": "Escanea un cubo de Rubik con tu webcam y sigue la solución como notación o paso a paso sobre un cubo 3D animado."
   },
   "summary": {
-    "en": "Scan a Rubik's cube with your webcam and get the solution, step by step on an animated 3D cube.",
-    "es": "Escanea un cubo de Rubik con tu webcam y obtén la solución, paso a paso sobre un cubo 3D animado."
+    "en": "A desktop app written in Rust with gpui-kit that solves the scanned cube with the two-phase algorithm of the min2phase crate. It ships for macOS, Windows and Linux, in English and Spanish, with light and dark themes.",
+    "es": "Una aplicación de escritorio escrita en Rust con gpui-kit que resuelve el cubo escaneado con el algoritmo de dos fases del crate min2phase. Se distribuye para macOS, Windows y Linux, en inglés y español, con temas claro y oscuro."
   }
 }

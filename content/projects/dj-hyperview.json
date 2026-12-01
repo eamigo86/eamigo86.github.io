@@ -5,11 +5,150 @@
   "repo": "eamigo86/dj-hyperview",
   "title": "dj-hyperview",
   "tagline": {
-    "en": "A Django package for building server-driven mobile apps with Hyperview.",
-    "es": "Un paquete de Django para crear aplicaciones móviles dirigidas por el servidor con Hyperview."
+    "en": "Server-driven Hyperview UI for Django, with every screen owned by your project.",
+    "es": "UI de Hyperview dirigida por el servidor para Django, con cada pantalla en manos de tu proyecto."
   },
   "summary": {
-    "en": "A Django package for building server-driven mobile apps with Hyperview.",
-    "es": "Un paquete de Django para crear aplicaciones móviles dirigidas por el servidor con Hyperview."
+    "en": "A Django package that resolves, renders, validates, caches and publishes Hyperview mobile screens from filesystem or database templates, without bundling application screens. It is in beta (0.1.0b5 at the time of writing), and its maintained test application, HyperTodo, pairs a Django backend with an Expo mobile client.",
+    "es": "Un paquete de Django que resuelve, renderiza, valida, cachea y publica pantallas móviles de Hyperview desde plantillas del sistema de archivos o de la base de datos, sin incluir pantallas de aplicación. Está en beta (0.1.0b5 en el momento de escribir esto) y su aplicación de pruebas mantenida, HyperTodo, combina un backend Django con un cliente móvil Expo."
+  },
+  "highlights": {
+    "en": [
+      "Screens stay in the consumer project: ordered template sources, with filesystem, database and custom backends.",
+      "Live publication: edit validated templates in Django admin and serve them on the next request.",
+      "Fail-closed validation: XML safety, resource limits and XSD 1.1 validation against the Hyperview 0.111.0 schema.",
+      "Opt-in cache with generation-based invalidation, and optional Redis-backed SSE hints for realtime refresh."
+    ],
+    "es": [
+      "Las pantallas permanecen en el proyecto consumidor: fuentes de plantillas ordenadas, con backends de sistema de archivos, base de datos y personalizados.",
+      "Publicación en vivo: edita plantillas validadas en el admin de Django y sírvelas en la siguiente petición.",
+      "Validación que falla de forma segura: seguridad XML, límites de recursos y validación XSD 1.1 con el esquema de Hyperview 0.111.0.",
+      "Caché opcional con invalidación por generaciones y avisos SSE opcionales con Redis para refrescar en tiempo real."
+    ]
+  },
+  "stack": [
+    "Python",
+    "Django",
+    "Hyperview",
+    "lxml",
+    "XSD",
+    "Redis",
+    "SSE"
+  ],
+  "links": {
+    "demo": "https://eamigo86.github.io/dj-hyperview/",
+    "demoLabel": {
+      "en": "Docs",
+      "es": "Documentación"
+    },
+    "more": [
+      {
+        "label": "PyPI",
+        "url": "https://pypi.org/project/dj-hyperview/"
+      },
+      {
+        "label": "HyperTodo",
+        "url": "https://github.com/eamigo86/HyperTodo"
+      }
+    ]
+  },
+  "diagram": {
+    "cols": 34,
+    "rows": 14,
+    "nodes": [
+      {
+        "id": "app",
+        "x": 0,
+        "y": 1,
+        "w": 8,
+        "kind": "browser",
+        "label": {
+          "en": "Mobile app",
+          "es": "App móvil"
+        },
+        "sub": "Hyperview"
+      },
+      {
+        "id": "view",
+        "x": 13,
+        "y": 1,
+        "w": 9,
+        "kind": "controller",
+        "label": "Template view",
+        "sub": "HXML"
+      },
+      {
+        "id": "dj",
+        "x": 13,
+        "y": 6,
+        "w": 9,
+        "kind": "service",
+        "label": "dj-hyperview",
+        "sub": {
+          "en": "resolve · validate",
+          "es": "resolver · validar"
+        },
+        "accent": true
+      },
+      {
+        "id": "fs",
+        "x": 26,
+        "y": 6,
+        "w": 8,
+        "kind": "doc",
+        "label": {
+          "en": "Filesystem",
+          "es": "Archivos"
+        },
+        "sub": "XML / HXML"
+      },
+      {
+        "id": "db",
+        "x": 26,
+        "y": 10.5,
+        "w": 8,
+        "kind": "db",
+        "label": {
+          "en": "Database",
+          "es": "Base de datos"
+        },
+        "sub": "Django admin"
+      },
+      {
+        "id": "cache",
+        "x": 13,
+        "y": 10.5,
+        "w": 9,
+        "kind": "external",
+        "label": "Cache",
+        "sub": {
+          "en": "Redis (optional)",
+          "es": "Redis (opcional)"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "app",
+        "to": "view",
+        "label": "HTTP"
+      },
+      {
+        "from": "view",
+        "to": "dj"
+      },
+      {
+        "from": "dj",
+        "to": "fs"
+      },
+      {
+        "from": "dj",
+        "to": "db"
+      },
+      {
+        "from": "dj",
+        "to": "cache"
+      }
+    ]
   }
 }

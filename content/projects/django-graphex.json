@@ -9,7 +9,152 @@
     "es": "GraphQL para Django, impulsado por graphql-core y Pydantic. Define tu API directamente desde tus modelos."
   },
   "summary": {
-    "en": "GraphQL for Django, powered by graphql-core and Pydantic. Define your API straight from your models.",
-    "es": "GraphQL para Django, impulsado por graphql-core y Pydantic. Define tu API directamente desde tus modelos."
+    "en": "The successor to my graphene-django-extras and graphene-django-subscriptions packages, rebuilt from scratch on graphql-core and Pydantic v2, with no DRF, graphene or `django-filter`. One `Meta.model` gives a type its query, list and create/update/delete operations, with nested logical filtering, pagination and optional real-time subscriptions over Channels 4.",
+    "es": "El sucesor de mis paquetes graphene-django-extras y graphene-django-subscriptions, reconstruido desde cero sobre graphql-core y Pydantic v2, sin DRF, graphene ni `django-filter`. Un único `Meta.model` da a un tipo sus operaciones de consulta, listado y creación, edición y borrado, con filtrado lógico anidado, paginación y suscripciones en tiempo real opcionales sobre Channels 4."
+  },
+  "highlights": {
+    "en": [
+      "Model-first types and mutations, validated with Pydantic v2 and persisted with the Django ORM.",
+      "A single nested `filter:` argument with `and` / `or` / `not` and per-field lookups.",
+      "Limit/offset, page and keyset cursor pagination with a uniform `results` / `totalCount` shape, plus an automatic N+1 optimizer.",
+      "Permission classes, depth and cost limits, and `only_fields` / `exclude_fields` as a security boundary.",
+      "Optional `[subscriptions]` extra for real-time GraphQL over Django Channels 4."
+    ],
+    "es": [
+      "Tipos y mutaciones basados en el modelo, validados con Pydantic v2 y persistidos con el ORM de Django.",
+      "Un único argumento `filter:` anidado con `and` / `or` / `not` y lookups por campo.",
+      "Paginación limit/offset, por páginas y por cursor (keyset) con una forma uniforme `results` / `totalCount`, y un optimizador automático de N+1.",
+      "Clases de permisos, límites de profundidad y de coste, y `only_fields` / `exclude_fields` como frontera de seguridad.",
+      "Extra opcional `[subscriptions]` para GraphQL en tiempo real sobre Django Channels 4."
+    ]
+  },
+  "stack": [
+    "Python",
+    "Django",
+    "GraphQL",
+    "graphql-core",
+    "Pydantic",
+    "Django Channels"
+  ],
+  "links": {
+    "demo": "https://eamigo86.github.io/django-graphex/",
+    "demoLabel": {
+      "en": "Docs",
+      "es": "Documentación"
+    },
+    "more": [
+      {
+        "label": "PyPI",
+        "url": "https://pypi.org/project/django-graphex/"
+      }
+    ]
+  },
+  "related": [
+    "eamigo86/graphql-core-speedups"
+  ],
+  "diagram": {
+    "cols": 34,
+    "rows": 14,
+    "nodes": [
+      {
+        "id": "client",
+        "x": 0,
+        "y": 1,
+        "w": 8,
+        "kind": "browser",
+        "label": "Client",
+        "sub": "GraphQL"
+      },
+      {
+        "id": "view",
+        "x": 13,
+        "y": 1,
+        "w": 9,
+        "kind": "controller",
+        "label": "GraphQL view",
+        "sub": "Django"
+      },
+      {
+        "id": "core",
+        "x": 26,
+        "y": 1,
+        "w": 8,
+        "kind": "cube",
+        "label": "graphql-core",
+        "sub": "executor"
+      },
+      {
+        "id": "gx",
+        "x": 13,
+        "y": 6,
+        "w": 9,
+        "kind": "service",
+        "label": "django-graphex",
+        "sub": {
+          "en": "types · filters",
+          "es": "tipos · filtros"
+        },
+        "accent": true
+      },
+      {
+        "id": "pyd",
+        "x": 26,
+        "y": 6,
+        "w": 8,
+        "kind": "doc",
+        "label": "Pydantic",
+        "sub": {
+          "en": "validation",
+          "es": "validación"
+        }
+      },
+      {
+        "id": "orm",
+        "x": 13,
+        "y": 10.5,
+        "w": 9,
+        "kind": "db",
+        "label": "Django ORM",
+        "sub": {
+          "en": "models",
+          "es": "modelos"
+        }
+      },
+      {
+        "id": "ch",
+        "x": 26,
+        "y": 10.5,
+        "w": 8,
+        "kind": "external",
+        "label": "Channels",
+        "sub": "[subscriptions]"
+      }
+    ],
+    "edges": [
+      {
+        "from": "client",
+        "to": "view"
+      },
+      {
+        "from": "view",
+        "to": "gx"
+      },
+      {
+        "from": "gx",
+        "to": "core"
+      },
+      {
+        "from": "gx",
+        "to": "pyd"
+      },
+      {
+        "from": "gx",
+        "to": "orm"
+      },
+      {
+        "from": "gx",
+        "to": "ch"
+      }
+    ]
   }
 }
