@@ -19,7 +19,7 @@
   "hero": {
     "kicker": "Senior Backend Developer · Python · Django · GraphQL",
     "greeting": "Hi, I'm",
-    "lead": "I design and build backend systems and APIs with Python and Django. I also write open-source GraphQL libraries, and lately I work with Rust and AI agents.",
+    "lead": "I design and build backend systems and APIs with Python and Django. I have also written several open-source GraphQL and Django libraries, and lately I have been working with Rust and AI agents.",
     "diagramHint": "This diagram is the site map: click a service.",
     "diagramLabel": "Interactive architecture diagram that doubles as the site map",
     "scroll": "Scroll"
