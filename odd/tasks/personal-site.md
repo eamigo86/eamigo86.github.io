@@ -291,7 +291,18 @@ Drafted by the agent, not yet approved. Nothing here may be published before the
   - Not exercised yet: the weekly schedule and the manual dispatch path, which check out the
     latest tag.
 
+- Owner requests after publication (2026-11-30), all on `main` and unpublished until the next tag:
+  - LinkedIn and GitHub contact links open in a new tab, with a test. Route: inline.
+  - Theme follows the system colour scheme and falls back to dark; a manual choice is stored only
+    while it differs from the system, and an unpinned page follows live system changes. Route:
+    inline (three small, already-designed edits in `src/js/theme.js`, `src/js/main.js` and
+    `src/template.html`). RED observed (`'(prefers-color-scheme: light)' not found`), then GREEN,
+    19 tests. Checked in the app browser with the colour scheme emulated: system dark gives dark,
+    a live switch to light gives light, toggling against the system stores the choice, the stored
+    choice survives system changes and reloads, toggling back to the system theme removes it; no
+    console errors. Without JavaScript the page is dark, not system-following.
+
 ## Next step
 
-Owner reviews the live site. Pending owner answers: theme that follows the system with dark as
-the fallback; more items for the cross-cutting "Practices" list.
+Owner reviews and publishes with a new tag when ready
+(`tag=$(python3 release.py) && git tag "$tag" && git push origin "$tag"`).

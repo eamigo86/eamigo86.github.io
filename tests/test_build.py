@@ -134,6 +134,16 @@ class BuildTest(unittest.TestCase):
             self.assertNotIn("mailto:", html)
             self.assertIn(f'data-u="{email["user"]}"', html)
 
+    def test_theme_follows_the_system_and_falls_back_to_dark(self):
+        script = (self.dist / "assets/js/theme.js").read_text(encoding="utf-8")
+        self.assertIn("(prefers-color-scheme: light)", script)
+        for rel in ("index.html", "es/index.html"):
+            html = self.page(rel)
+            # No theme is pinned in the markup: without JavaScript the dark base stylesheet applies.
+            self.assertNotRegex(html, r"<html[^>]*data-theme=")
+            self.assertIn('<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f0e7">', html)
+            self.assertIn('<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a1a2f">', html)
+
     def test_contact_profiles_open_in_a_new_tab(self):
         for rel in ("index.html", "es/index.html"):
             html = self.page(rel)

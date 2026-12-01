@@ -1,3 +1,4 @@
+// Modified from the upstream project (Apache-2.0); see NOTICE.
 // Progressive enhancement only: the page is complete and readable without this file.
 (function () {
   "use strict";
@@ -10,14 +11,28 @@
 
   // ------------------------------------------------------------ theme
 
+  var lightScheme = window.matchMedia("(prefers-color-scheme: light)");
+  function systemTheme() { return lightScheme.matches ? "light" : "dark"; }
+
   var themeBtn = $(".theme-toggle");
   if (themeBtn) {
     themeBtn.addEventListener("click", function () {
       var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
       root.setAttribute("data-theme", next);
-      try { localStorage.setItem("theme", next); } catch (e) { /* not persisted, still switched */ }
+      // Pin the choice only while it differs from the system: picking the system's own theme unpins it.
+      try {
+        if (next === systemTheme()) localStorage.removeItem("theme");
+        else localStorage.setItem("theme", next);
+      } catch (e) { /* not persisted, still switched */ }
     });
   }
+
+  // Nothing pinned: keep following the system when it switches (for example at sunset).
+  lightScheme.addEventListener("change", function () {
+    var pinned = null;
+    try { pinned = localStorage.getItem("theme"); } catch (e) { /* storage blocked */ }
+    if (pinned !== "light" && pinned !== "dark") root.setAttribute("data-theme", systemTheme());
+  });
 
   // ------------------------------------------------------------ top bar & mobile nav
 

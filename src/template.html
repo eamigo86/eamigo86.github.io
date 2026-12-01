@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="{{lang}}" data-theme="light">
+<!-- Modified from the upstream project (Apache-2.0); see NOTICE. -->
+<html lang="{{lang}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,7 +19,8 @@
 <meta property="og:locale" content="{{og_locale}}">
 <meta property="og:image" content="{{og_image}}">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#f3f0e7">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f0e7">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a1a2f">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="{{base}}favicon.svg" type="image/svg+xml">
 <link rel="preload" href="{{font_preload}}" as="font" type="font/woff2" crossorigin>

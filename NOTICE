@@ -24,6 +24,9 @@ Changes made to the imported files (Apache-2.0 section 4(b)):
 - .github/workflows/deploy.yml: the test suite runs before the build; deployment
   is triggered by version tags (vYYYY.MM.NN) instead of pushes to main, and the
   weekly and manual runs republish the latest tag.
-- src/template.html, src/css, src/js and src/fonts are unchanged.
+- src/js/theme.js, src/js/main.js and src/template.html: the theme follows the
+  system colour scheme and falls back to dark; a manual choice is remembered
+  only while it differs from the system.
+- src/css and src/fonts are unchanged.
 - src/favicon.svg and src/img/avatar.jpg are new files, not taken from the
   upstream project.
