@@ -1,7 +1,7 @@
 {
   "id": "graphene-django-extras",
   "featured": true,
-  "order": 1,
+  "order": 3,
   "repo": "eamigo86/graphene-django-extras",
   "title": "graphene-django-extras",
   "tagline": {

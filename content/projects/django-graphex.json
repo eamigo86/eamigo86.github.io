@@ -1,7 +1,7 @@
 {
   "id": "django-graphex",
   "featured": true,
-  "order": 3,
+  "order": 1,
   "repo": "eamigo86/django-graphex",
   "title": "django-graphex",
   "tagline": {

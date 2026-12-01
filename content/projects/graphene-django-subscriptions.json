@@ -1,7 +1,7 @@
 {
   "id": "graphene-django-subscriptions",
   "featured": true,
-  "order": 2,
+  "order": 4,
   "repo": "eamigo86/graphene-django-subscriptions",
   "title": "graphene-django-subscriptions",
   "tagline": {
