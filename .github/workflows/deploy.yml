@@ -1,3 +1,4 @@
+# Modified from the upstream project's workflow (Apache-2.0); see NOTICE.
 name: Deploy to GitHub Pages
 
 on:
@@ -25,6 +26,9 @@ jobs:
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 
       # Standard library only: no dependencies to install.
+      - name: Run tests
+        run: python3 -m unittest discover -s tests -v
+
       - name: Build site
         run: python3 build.py --release --refresh-github
         env:
