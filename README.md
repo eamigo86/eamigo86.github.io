@@ -49,10 +49,25 @@ error when a language is missing or an unknown one is present.
 
 ## Deployment
 
-`.github/workflows/deploy.yml` runs the tests, builds the site with fresh
-GitHub data and deploys it to GitHub Pages on every push to `main`, once a week
-and on manual dispatch. The repository must have **Settings → Pages → Source**
-set to **GitHub Actions**.
+Every push to `main` and every pull request runs `.github/workflows/ci.yml`
+(tests and a release build). Nothing is published from there.
+
+The site is published by `.github/workflows/deploy.yml` only when a version tag
+named `vYYYY.MM.NN` is pushed (year, month, and a counter that restarts at `01`
+each month). To publish a release:
+
+```bash
+tag=$(python3 release.py) && git tag "$tag" && git push origin "$tag"
+```
+
+`release.py` only prints the next tag from the local tags; it never creates or
+pushes one. The same workflow also runs once a week and on manual dispatch: both
+republish the latest release tag with fresh GitHub data, never untagged commits,
+and fail if no tag exists yet.
+
+Repository settings: **Settings → Pages → Source** must be **GitHub Actions**,
+and the `github-pages` environment must allow deployments from tags matching
+`v*`.
 
 ## Credits
 

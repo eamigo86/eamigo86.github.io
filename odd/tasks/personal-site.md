@@ -174,6 +174,10 @@ Drafted by the agent, not yet approved. Nothing here may be published before the
 - [x] T6 Local verification: release build, both languages, light and dark theme, mobile width.
 - [x] T7 Publication (confirmed by the owner on 2026-11-30): create public repo, set Pages
       source to GitHub Actions, push, check the deployment.
+- [x] T8 Deploy from version tags: `release.py` (next `vYYYY.MM.NN` tag), `deploy.yml` triggered by
+      tags only (weekly and manual runs republish the latest tag), new `ci.yml` for pushes to
+      `main` and pull requests, guard tests, docs. Route: inline (owner-approved design, one
+      writer).
 
 ## Acceptance criteria
 
@@ -264,7 +268,19 @@ Drafted by the agent, not yet approved. Nothing here may be published before the
     document, so the commit ids above are the published ones.
   - The `github-pages` environment only allows deployments from the `main` branch.
 
+- T8 closed on `feat/tag-deploy` (commits listed by `git log main..feat/tag-deploy`). Owner
+  approved the design: deploy only from `vYYYY.MM.NN` tags; checks on every push and PR.
+  - RED 1: `python3 -m unittest discover -s tests` with `tests/test_release.py` and no
+    `release.py`: `ModuleNotFoundError: No module named 'release'` (1 error).
+  - RED 2 (guards, after `release.py` existed, before the workflow edits): 17 tests, 1 failure
+    (`test_deploy_runs_on_tags_only`, regex not found in the old deploy.yml) and 1 error
+    (`test_ci_never_publishes`, `ci.yml` missing).
+  - GREEN: `python3 -m unittest discover -s tests -v`: 17 tests, OK.
+  - Not verifiable locally: GitHub Actions semantics (tag filter syntax, tags fetched by checkout
+    with `fetch-depth: 0`, `github.event_name` on scheduled runs). Verified by the first tag run.
+
 ## Next step
 
-Owner reviews the live site. Open proposal: deploy from version tags (`vYYYY.MM.NN`) instead of
-every push to `main`; it needs a tag rule in the `github-pages` environment.
+Push `main`, allow tags `v*` in the `github-pages` environment, cut the first tag
+(`tag=$(python3 release.py) && git tag "$tag" && git push origin "$tag"`), verify the deployment.
+These remote steps are done by the parent.
