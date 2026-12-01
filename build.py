@@ -867,8 +867,8 @@ def render_footer(c: dict, ui: dict) -> str:
     <ul class="contact-list">
       <li><a class="contact-item js-mail" href="{esc(p['links']['linkedin'])}" data-u="{esc(p['email']['user'])}" data-d="{esc(p['email']['domain'])}">
         {icon('mail')}<span><small>{esc(cu['email'])}</small><span class="js-mail-text">{esc(p['email']['user'])} [at] {esc(p['email']['domain'])}</span></span></a></li>
-      <li><a class="contact-item" href="{esc(p['links']['linkedin'])}">{icon('linkedin')}<span><small>{esc(cu['linkedin'])}</small>{esc(p['links']['linkedin'].rstrip('/').rsplit('/', 1)[-1])}</span></a></li>
-      <li><a class="contact-item" href="{esc(p['links']['github'])}">{icon('github')}<span><small>{esc(cu['github'])}</small>@{esc(p['github']['user'])}</span></a></li>
+      <li><a class="contact-item" href="{esc(p['links']['linkedin'])}" target="_blank" rel="noopener">{icon('linkedin')}<span><small>{esc(cu['linkedin'])}</small>{esc(p['links']['linkedin'].rstrip('/').rsplit('/', 1)[-1])}</span></a></li>
+      <li><a class="contact-item" href="{esc(p['links']['github'])}" target="_blank" rel="noopener">{icon('github')}<span><small>{esc(cu['github'])}</small>@{esc(p['github']['user'])}</span></a></li>
     </ul>
   </div>
   <div class="footer-base">

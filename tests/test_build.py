@@ -134,6 +134,12 @@ class BuildTest(unittest.TestCase):
             self.assertNotIn("mailto:", html)
             self.assertIn(f'data-u="{email["user"]}"', html)
 
+    def test_contact_profiles_open_in_a_new_tab(self):
+        for rel in ("index.html", "es/index.html"):
+            html = self.page(rel)
+            for url in (self.profile["links"]["linkedin"], self.profile["links"]["github"]):
+                self.assertIn(f'<a class="contact-item" href="{url}" target="_blank" rel="noopener">', html)
+
     def test_headline_names_no_employer(self):
         for rel in ("index.html", "es/index.html"):
             html = self.page(rel)
