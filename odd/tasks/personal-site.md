@@ -121,18 +121,27 @@ Drafted by the agent, not yet approved. Nothing here may be published before the
 - Initials and short name used by the brand mark, favicon and sheet references.
 - Hero kicker, greeting and lead; "About" paragraphs; page title and meta description.
 - Career texts for entries 5 and 6 (reworded from LinkedIn) and the English degree name.
-- Open-source entries in the career timeline for the featured projects.
+- Open-source entries in the career timeline for the featured projects (not yet written: T4).
+- UI strings of both languages (nav, section titles and intros, contact text, footer, titleblock
+  "Personal site"), in `content/i18n/*.json`.
+- Favicon: "E" monogram only (three letters were not legible at 16 px); provisional.
+- Hero diagram: first version (clients, api-gateway, services, repos, event-log, agents, api.github,
+  inbox) in `content/hero.json`.
+- Minimal project files (taglines are the public repo descriptions, Spanish translated by the agent).
+- Spanish translations of the confirmed career texts that were not in the owner's wording
+  (entries 5 and 6, degree name) and of the entry places ("Madrid, España", "Remoto", "híbrido").
+- English "Senior Backend Developer" kept as role in both languages for entries 1 to 5.
 - Hero architecture diagram.
 - Featured project write-ups, highlights, stack chips and diagrams.
 
 ## Tasks
 
-- [ ] T1 Bootstrap repository: `LICENSE`, `NOTICE`, `.gitignore`, `.gitattributes`, `README.md`,
+- [x] T1 Bootstrap repository: `LICENSE`, `NOTICE`, `.gitignore`, `.gitattributes`, `README.md`,
       this document. Route: inline (mechanical files, no design decision).
-- [ ] T2 Import upstream generator verbatim: `build.py`, `src/template.html`, `src/css`, `src/js`,
+- [x] T2 Import upstream generator verbatim: `build.py`, `src/template.html`, `src/css`, `src/js`,
       `src/fonts`, `.github/workflows/deploy.yml`. Excluded: `content/`, `data/`, avatar, favicon,
       README. Route: inline (mechanical copy).
-- [ ] T3 Adapt generator and load confirmed content: languages `en`/`es` with `en` at the root,
+- [x] T3 Adapt generator and load confirmed content: languages `en`/`es` with `en` at the root,
       identity read from `profile.json`, test suite, profile, i18n, skills, career, avatar,
       favicon. Route: delegated writer (2+ non-trivial files, reading prepares the write).
 - [ ] T4 Projects, hero diagram and GitHub snapshot. Route: delegated writer.
@@ -154,8 +163,25 @@ Drafted by the agent, not yet approved. Nothing here may be published before the
 
 ## Progress and evidence
 
-(updated as tasks close)
+- T1 closed: commit `e1dac12`. T2 closed: commit `605e5d7`.
+- T3 closed: commit `4fa2d20` (generator, content, tests). Route: delegated writer, strict TDD.
+  - RED 1: `python3 -m unittest discover -s tests` with no `content/`: setUpClass error
+    (FileNotFoundError content). RED 2: with content but the unmodified generator: 8 of 8 tests
+    failed (build crashed on missing `content/i18n/gl.json`; `test_no_upstream_identity` listed
+    `build.py: Ferreiro`, `TF-DWG`, etc.).
+  - GREEN: `python3 -m unittest discover -s tests -v`: 8 tests, OK.
+  - `env -u GITHUB_TOKEN python3 build.py --refresh-github`: anonymous fetch for `eamigo86`,
+    33 repos, calendar with 4523 contributions, 0 warnings. `data/github.json` committed.
+  - `env -u GITHUB_TOKEN python3 build.py --release`: built `dist/index.html` and
+    `dist/es/index.html`, 0 warnings, no `dist/gl/`.
+  - `git grep -i -E "toniferr|ferreiro|TF-DWG|galicia|vigo"` outside NOTICE, README.md, odd/ and
+    tests/: no matches.
+  - Generator notes: `{years}` is now supported in the about text (one-line change), so the
+    years of experience do not go stale. The upstream-modification notice in `build.py` does not
+    name the upstream repo (the identity check forbids it); NOTICE carries the attribution.
+    `github.exclude` stays `[]`: the profile repo `eamigo86` has no code bytes and forks are
+    skipped by the generator.
 
 ## Next step
 
-T1.
+T4: projects write-ups, career `oss` entries, hero diagram refinement and project diagrams.
