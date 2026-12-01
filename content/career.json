@@ -50,14 +50,14 @@
       ],
       "points": {
         "en": [
-          "I design and maintain the REST/GraphQL APIs of the ISN Suite platform with Python and Django.",
-          "Migrated monolith features to microservices (report generation, global search, data import), cutting response times by more than 70%.",
-          "Set up the GitLab CI/CD pipeline to automate testing and deployments."
+          "Design and maintenance of the REST/GraphQL APIs of the ISN Suite platform with Python and Django.",
+          "Migration of monolith features to microservices (report generation, global search, data import), significantly reducing response times.",
+          "Implementation of the GitLab CI/CD pipeline to automate testing and deployments."
         ],
         "es": [
-          "Diseño y mantengo las APIs REST/GraphQL de la plataforma ISN Suite con Python y Django.",
-          "Migré features del monolito a microservicios (generación de reportes, búsqueda global, importación de datos), reduciendo el tiempo de respuesta en más del 70%.",
-          "Implementé el pipeline de CI/CD con GitLab para automatizar despliegues y pruebas."
+          "Diseño y mantenimiento de las APIs REST/GraphQL de la plataforma ISN Suite con Python y Django.",
+          "Migración de features del monolito a microservicios (generación de reportes, búsqueda global, importación de datos), reduciendo significativamente el tiempo de respuesta.",
+          "Implementación del pipeline de CI/CD con GitLab para automatizar despliegues y pruebas."
         ]
       }
     },

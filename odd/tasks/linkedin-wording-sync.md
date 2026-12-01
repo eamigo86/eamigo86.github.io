@@ -41,7 +41,7 @@ Out of scope: layout, generator, publishing.
 
 - [x] S1 About: replace paragraphs 2 and 3 in both languages (approved). Paragraph 1 keeps
       `{years}` and paragraph 4 is already identical.
-- [ ] S2 Career: International Security Networks, 2024 - present (pending approval).
+- [x] S2 Career: International Security Networks, 2024 - present (approved).
 - [ ] S3 Career: Cathedral Software (pending approval).
 - [ ] S4 Career: Mr. Milú (pending approval).
 - [ ] S5 Career: International Security Networks, 2017 - 2018 (pending approval).
@@ -58,8 +58,9 @@ Wegow already matches.
 ## Progress and evidence
 
 - S1: `python3 -m unittest discover -s tests`: 22 tests, OK. `python3 build.py --release`:
-  2 languages, 0 warnings; the new paragraph is present in both built pages.
+  2 languages, 0 warnings; the new paragraph is present in both built pages. Commit `eea1377`.
+- S2: 22 tests, OK; release build with 0 warnings; new wording present in the built page.
 
 ## Next step
 
-Show S2 (International Security Networks, 2024) to the owner and wait for approval.
+Show S3 (Cathedral Software) to the owner and wait for approval.
