@@ -46,7 +46,7 @@ Out of scope: layout, generator, publishing.
 - [x] S4 Career: Mr. Milú (approved).
 - [x] S5 Career: International Security Networks, 2017 - 2018 (approved).
 - [x] S6 Career: Universidad de Guantánamo (approved).
-- [ ] S7 Career: UEB (pending approval).
+- [x] S7 Career: UEB (approved).
 
 Wegow already matches.
 
@@ -64,7 +64,9 @@ Wegow already matches.
 - S4: 22 tests, OK; release build with 0 warnings; new wording present in the built page.
 - S5: 22 tests, OK; release build with 0 warnings; new wording present in the built page.
 - S6: 22 tests, OK; release build with 0 warnings; new wording present in the built page.
+- S7: 22 tests, OK; release build with 0 warnings. Every work entry text of both languages is in the
+  built pages and the replaced phrases are gone. Not checked visually in a browser.
 
 ## Next step
 
-Show S7 (UEB) to the owner and wait for approval.
+The owner decides whether to merge `feat/linkedin-wording-sync` into `main` and publish.
