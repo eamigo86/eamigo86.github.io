@@ -107,7 +107,9 @@ Stack (order is significant)
 - Cloud and DevOps: Docker, Google Cloud, GitHub Actions, Prometheus · Grafana
 - Frontend and mobile: HTML, CSS, TailwindCSS, HTMX, Alpine.js, Datastar, React Native / Expo, Hyperview (server-driven UI)
 - Tools: Git, GitHub, GitLab, Jira
-- Practices (cross-cutting column): Clean/Hexagonal architecture, Testing/TDD
+- Practices (cross-cutting column): Clean/Hexagonal architecture, Testing/TDD, API design
+  (REST / GraphQL), Microservices, CI/CD, Performance optimization, Open-source maintenance,
+  Technical documentation (the last six approved by the owner on 2026-11-30)
 
 Projects (owner may change the selection later)
 - Featured, in this order (owner decision, 2026-11-30): `django-graphex` (related:

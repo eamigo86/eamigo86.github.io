@@ -9,7 +9,28 @@
         "en": "Clean/Hexagonal architecture",
         "es": "Arquitectura Clean/Hexagonal"
       },
-      "Testing/TDD"
+      "Testing/TDD",
+      {
+        "en": "API design (REST / GraphQL)",
+        "es": "Diseño de APIs (REST / GraphQL)"
+      },
+      {
+        "en": "Microservices",
+        "es": "Microservicios"
+      },
+      "CI/CD",
+      {
+        "en": "Performance optimization",
+        "es": "Optimización de rendimiento"
+      },
+      {
+        "en": "Open-source maintenance",
+        "es": "Mantenimiento de código abierto"
+      },
+      {
+        "en": "Technical documentation",
+        "es": "Documentación técnica"
+      }
     ]
   },
   "layers": [
