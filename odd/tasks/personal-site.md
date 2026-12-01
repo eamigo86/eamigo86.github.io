@@ -172,7 +172,7 @@ Drafted by the agent, not yet approved. Nothing here may be published before the
 - [x] T5 CI/CD and docs: run tests before the build in the workflow, check pinned action
       versions, final README. Route: inline.
 - [x] T6 Local verification: release build, both languages, light and dark theme, mobile width.
-- [ ] T7 Publication (blocked on explicit owner confirmation): create public repo, set Pages
+- [x] T7 Publication (confirmed by the owner on 2026-11-30): create public repo, set Pages
       source to GitHub Actions, push, check the deployment.
 
 ## Acceptance criteria
@@ -251,7 +251,20 @@ Drafted by the agent, not yet approved. Nothing here may be published before the
 - Featured projects reordered on the owner's decision: django-graphex, dj-hyperview,
   graphene-django-extras, graphene-django-subscriptions. 10 tests pass, release build 0 warnings.
 
+- T7 closed. The owner confirmed publication in chat. `main` fast-forwarded to the feature
+  branch; public repository `eamigo86/eamigo86.github.io` created with the owner's `gh` session;
+  Pages source set to GitHub Actions; `main` pushed over HTTPS.
+  - Workflow run 46554794736 (push): tests, build, artifact upload and deploy all succeeded.
+  - Live checks: `/`, `/es/`, `sitemap.xml`, `robots.txt`, `favicon.svg` and the portrait answer
+    200, an unknown path answers 404; `lang` and canonical URLs are right on both pages; featured
+    order is django-graphex, dj-hyperview, graphene-django-extras, graphene-django-subscriptions;
+    no console errors in the browser; the existing project sites under the same domain still
+    answer 200.
+  - The local history was rewritten once before the first push to drop one private note from this
+    document, so the commit ids above are the published ones.
+  - The `github-pages` environment only allows deployments from the `main` branch.
+
 ## Next step
 
-Owner review of the items under "Pending owner review" and "Open decisions before publication",
-then T7 (publication) on explicit confirmation.
+Owner reviews the live site. Open proposal: deploy from version tags (`vYYYY.MM.NN`) instead of
+every push to `main`; it needs a tag rule in the `github-pages` environment.
