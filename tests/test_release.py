@@ -1,5 +1,6 @@
 """Tests for release.py and the workflow trigger rules. Standard library only, no network."""
 import re
+import subprocess
 import sys
 import unittest
 from datetime import date
@@ -50,6 +51,15 @@ class WorkflowGuards(unittest.TestCase):
         text = self.read("ci.yml")
         self.assertNotIn("deploy-pages", text)
         self.assertNotIn("upload-pages-artifact", text)
+
+
+class MakefileHelp(unittest.TestCase):
+    def test_help_lists_every_target_with_a_description(self):
+        targets = re.findall(r"^([a-z][a-z-]*):", (ROOT / "Makefile").read_text(encoding="utf-8"), re.M)
+        self.assertIn("help", targets)
+        listing = subprocess.run(["make", "-s", "help"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+        for target in targets:
+            self.assertRegex(listing, rf"(?m)^\s*{re.escape(target)}\s+\S", f"'{target}' is missing from make help")
 
 
 if __name__ == "__main__":

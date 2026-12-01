@@ -309,6 +309,14 @@ Drafted by the agent, not yet approved. Nothing here may be published before the
   RED observed (build exit 2 on the unknown `--rev`; workflow guard failed), then GREEN.
   The tag path is proven only by the next real release.
 
+- Release v2026.11.03, published by the owner: deploy run 46559188585 succeeded and the live pages
+  print `Rev. 2026.11.03` and `REV 26.11.03`, which proves the `--rev` tag path in CI.
+- `Makefile` (owner request, 2026-11-30): `help` (default), `serve`, `build`, `test`, `check`,
+  `refresh`, `pending`, `next-tag`, `publish`, `clean`. `make help` lists every target with its
+  description, enforced by a test (RED: no Makefile; then GREEN). `make publish` runs the tests and
+  refuses a dirty tree or a `HEAD` that is not the pushed `main`; observed refusing with
+  uncommitted changes. Its tag-and-push line was not run by the agent. Route: inline.
+
 ## Next step
 
 Owner reviews and publishes with a new tag when ready

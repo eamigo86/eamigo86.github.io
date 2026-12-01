@@ -12,25 +12,19 @@ under `/es/`.
 
 ## Local development
 
-```bash
-python3 build.py --serve
-```
+Run `make help` to list every command. The ones used most:
 
-Builds the site and serves it at <http://127.0.0.1:8000>.
+| Command | What it does |
+|---------|--------------|
+| `make serve` | Builds the site and serves it at <http://127.0.0.1:8000> |
+| `make test` | Runs the test suite; it builds a copy in a temporary directory and needs no network |
+| `make check` | Runs what CI runs on every push: the tests and a strict build |
+| `make refresh` | Refreshes `data/github.json` (repositories, stars, contribution calendar) from the public GitHub API and rebuilds |
+| `make pending` | Shows the commits that are not published yet |
+| `make publish` | Publishes the site (see Deployment) |
 
-```bash
-python3 -m unittest discover -s tests -v
-```
-
-Runs the test suite. It builds a copy of the site in a temporary directory and
-needs no network access.
-
-```bash
-python3 build.py --refresh-github
-```
-
-Refreshes `data/github.json` (repositories, stars and contribution calendar)
-from the public GitHub API before building.
+Each command is a thin wrapper: `make serve` runs `python3 build.py --serve`,
+`make test` runs `python3 -m unittest discover -s tests -v`.
 
 ## Editing content
 
@@ -57,11 +51,13 @@ named `vYYYY.MM.NN` is pushed (year, month, and a counter that restarts at `01`
 each month). To publish a release:
 
 ```bash
-tag=$(python3 release.py) && git tag "$tag" && git push origin "$tag"
+make publish
 ```
 
-`release.py` only prints the next tag from the local tags; it never creates or
-pushes one. The same workflow also runs once a week and on manual dispatch: both
+It runs the tests, refuses to continue if the working tree is not clean or if
+`HEAD` is not the pushed `main`, and then tags the commit with the next version
+(`python3 release.py` prints it, `make next-tag` too) and pushes the tag. The
+same workflow also runs once a week and on manual dispatch: both
 republish the latest release tag with fresh GitHub data, never untagged commits,
 and fail if no tag exists yet.
 
