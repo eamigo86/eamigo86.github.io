@@ -110,8 +110,10 @@ Stack (order is significant)
 - Practices (cross-cutting column): Clean/Hexagonal architecture, Testing/TDD
 
 Projects (owner may change the selection later)
-- Featured: `graphene-django-extras`, `graphene-django-subscriptions`, `django-graphex`
-  (related: `graphql-core-speedups`), `dj-hyperview` (reference app: `HyperTodo`).
+- Featured, in this order (owner decision, 2026-11-30): `django-graphex` (related:
+  `graphql-core-speedups`), `dj-hyperview` (reference app: `HyperTodo`),
+  `graphene-django-extras`, `graphene-django-subscriptions`. The two 2017 packages stay in
+  the list as predecessors.
 - Cards: `invoicehub`, `remitmatch`, `cube-solver-rust`.
 
 ## Pending owner review
@@ -143,7 +145,6 @@ Drafted by the agent, not yet approved. Nothing here may be published before the
   "Arquitectura Clean/Hexagonal", "Hyperview (UI dirigida por el servidor)").
 - Spanish location "Miami, Florida, EE. UU."; JSON-LD address (Florida / US) and `alumniOf`.
 - About sentence "most of them building web services with Python, Django and GraphQL".
-- Whether the two deprecated 2017 packages stay featured first, ahead of django-graphex.
 
 ## Open decisions before publication (owner)
 
@@ -246,6 +247,9 @@ Drafted by the agent, not yet approved. Nothing here may be published before the
     of the graphql-core node, and the historical `channels-api` dependency of the 2017 package.
   - Existing public commits of the owner (graphene-django-extras, django-graphex) already use the
     same author email as the local git configuration, so a noreply address would not hide it.
+
+- Featured projects reordered on the owner's decision: django-graphex, dj-hyperview,
+  graphene-django-extras, graphene-django-subscriptions. 10 tests pass, release build 0 warnings.
 
 ## Next step
 
