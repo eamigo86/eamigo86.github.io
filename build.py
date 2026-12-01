@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Modified from the upstream static site generator (Apache-2.0); see NOTICE.
 """Static site generator for the portfolio. Python standard library only.
 
     python build.py                    build dist/ with the cached GitHub snapshot (data/github.json)
@@ -31,10 +32,10 @@ SRC = ROOT / "src"
 DATA = ROOT / "data"
 DIST = ROOT / "dist"
 
-LANGS = ["es", "en", "gl"]
-DEFAULT_LANG = "es"
-HTML_LANG = {"es": "es", "en": "en", "gl": "gl"}
-OG_LOCALE = {"es": "es_ES", "en": "en_GB", "gl": "gl_ES"}
+LANGS = ["en", "es"]
+DEFAULT_LANG = "en"  # generated at the site root; the others live under /<lang>/
+HTML_LANG = {"en": "en", "es": "es"}
+OG_LOCALE = {"en": "en_US", "es": "es_ES"}
 
 UNIT = 20  # diagram grid unit, px
 NODE_H = 3  # default node height, grid units
@@ -84,6 +85,9 @@ def key_paths(obj, prefix=""):
 
 def validate(content: dict) -> list[str]:
     errors = []
+    for f in sorted((CONTENT / "i18n").glob("*.json")):
+        if f.stem not in LANGS:
+            errors.append(f"i18n/{f.name} is not one of the configured languages {LANGS}")
     base = set(key_paths(content["ui"][DEFAULT_LANG]))
     for lang in LANGS:
         keys = set(key_paths(content["ui"][lang]))
@@ -97,6 +101,8 @@ def validate(content: dict) -> list[str]:
             for lang in LANGS:
                 if lang not in value:
                     errors.append(f"{where}: missing '{lang}' translation")
+            for lang in sorted(set(value) - set(LANGS)):
+                errors.append(f"{where}: unexpected '{lang}' translation")
         elif isinstance(value, dict):
             for k, v in value.items():
                 check_localized(v, f"{where}.{k}")
@@ -116,7 +122,7 @@ def validate(content: dict) -> list[str]:
 
 
 def loc(value, lang: str):
-    """Pick the translation of a {es,en,gl} value; plain values pass through."""
+    """Pick the translation of a {en,es} value; plain values pass through."""
     if isinstance(value, dict) and DEFAULT_LANG in value:
         return value.get(lang, value[DEFAULT_LANG])
     return value
@@ -399,13 +405,13 @@ def render_diagram(spec: dict, lang: str, uid: str, title: str, extra_class: str
 # --------------------------------------------------------------------------- page helpers
 
 
-def section_head(sid: str, no: int, ui: dict, title: str, intro: str | None = None) -> str:
+def section_head(c: dict, sid: str, no: int, ui: dict, title: str, intro: str | None = None) -> str:
     label = ui["nav"][sid]
     return (f'<header class="sheet-head reveal">'
             f'<p class="sheet-label"><span class="sheet-no">{no:02d}</span><span>{esc(label)}</span></p>'
             f'<h2 id="{sid}-h">{md(title)}</h2>'
             + (f'<p class="sheet-intro">{md(intro)}</p>' if intro else "")
-            + f'<span class="sheet-ref" aria-hidden="true">TF-DWG-{no:02d} · REV {dt.date.today():%y.%m}</span>'
+            + f'<span class="sheet-ref" aria-hidden="true">{c["profile"]["initials"]}-DWG-{no:02d} · REV {dt.date.today():%y.%m}</span>'
             f'</header>')
 
 
@@ -529,10 +535,10 @@ def render_about(c: dict, lang: str, ui: dict, gh: dict, base: str) -> str:
         figs.append((since, a["figSince"]))
     fig_html = "".join(f'<div class="fig"><dt>{esc(label)}</dt><dd data-count="{esc(v)}">{esc(v)}</dd></div>'
                        for v, label in figs)
-    body = "".join(f"<p>{md(fmt(par, careerStart=p['careerStart']))}</p>" for par in a["body"])
+    body = "".join(f"<p>{md(fmt(par, careerStart=p['careerStart'], years=years_since(p['careerStart'])))}</p>" for par in a["body"])
     return f"""
 <section class="sheet" id="about" aria-labelledby="about-h">
-  {section_head('about', 2, ui, a['title'])}
+  {section_head(c, 'about', 2, ui, a['title'])}
   <div class="about-grid">
     <figure class="portrait reveal">
       <div class="portrait-frame">
@@ -636,7 +642,7 @@ def render_projects(c: dict, lang: str, ui: dict, gh: dict) -> str:
         other_html = f'<h3 class="sub-title reveal">{esc(pu["otherTitle"])}</h3><div class="cards">{cards}</div>'
     return f"""
 <section class="sheet" id="projects" aria-labelledby="projects-h">
-  {section_head('projects', 3, ui, pu['title'], pu['intro'])}
+  {section_head(c, 'projects', 3, ui, pu['title'], pu['intro'])}
   <div class="projects">{''.join(arts)}</div>
   {other_html}
 </section>"""
@@ -709,7 +715,7 @@ def render_career(c: dict, lang: str, ui: dict, release: bool) -> str:
                 f'<span aria-hidden="true"></span>{esc(v)}</button></li>' for k, v in tracks.items()]
     return f"""
 <section class="sheet" id="career" aria-labelledby="career-h">
-  {section_head('career', 4, ui, cu['title'], cu['intro'])}
+  {section_head(c, 'career', 4, ui, cu['title'], cu['intro'])}
   <ul class="tl-legend reveal" role="group" aria-label="{esc(cu['filter'])}">{''.join(buttons)}</ul>
   <ol class="timeline">{''.join(items)}</ol>
 </section>"""
@@ -728,7 +734,7 @@ def render_stack(c: dict, lang: str, ui: dict) -> str:
                       f'<ul class="chips">{chips}</ul></li>')
     return f"""
 <section class="sheet" id="stack" aria-labelledby="stack-h">
-  {section_head('stack', 5, ui, su['title'], su['intro'])}
+  {section_head(c, 'stack', 5, ui, su['title'], su['intro'])}
   <div class="layers">
     <div class="crosscut reveal">
       <p class="crosscut-label"><span>{esc(loc(cross['label'], lang))}</span><small>{esc(su['crosscut'])}</small></p>
@@ -836,7 +842,7 @@ def render_github(c: dict, lang: str, ui: dict, gh: dict) -> str:
                if gh.get("fetched_at") else "")
     return f"""
 <section class="sheet" id="github" aria-labelledby="github-h">
-  {section_head('github', 6, ui, g['title'])}
+  {section_head(c, 'github', 6, ui, g['title'])}
   <div class="gh-viz">
     {heat}
     {render_languages(gh, ui, exclude)}
@@ -861,7 +867,7 @@ def render_footer(c: dict, ui: dict) -> str:
     <ul class="contact-list">
       <li><a class="contact-item js-mail" href="{esc(p['links']['linkedin'])}" data-u="{esc(p['email']['user'])}" data-d="{esc(p['email']['domain'])}">
         {icon('mail')}<span><small>{esc(cu['email'])}</small><span class="js-mail-text">{esc(p['email']['user'])} [at] {esc(p['email']['domain'])}</span></span></a></li>
-      <li><a class="contact-item" href="{esc(p['links']['linkedin'])}">{icon('linkedin')}<span><small>{esc(cu['linkedin'])}</small>antonio-ferreiro-couto</span></a></li>
+      <li><a class="contact-item" href="{esc(p['links']['linkedin'])}">{icon('linkedin')}<span><small>{esc(cu['linkedin'])}</small>{esc(p['links']['linkedin'].rstrip('/').rsplit('/', 1)[-1])}</span></a></li>
       <li><a class="contact-item" href="{esc(p['links']['github'])}">{icon('github')}<span><small>{esc(cu['github'])}</small>@{esc(p['github']['user'])}</span></a></li>
     </ul>
   </div>
@@ -899,11 +905,13 @@ def render_page(c: dict, lang: str, gh: dict, base: str, release: bool) -> str:
         "jobTitle": ui["hero"]["kicker"].split("·")[0].strip(),
         "url": page_url(site, lang),
         "image": f"{site}assets/img/avatar.jpg",
-        "address": {"@type": "PostalAddress", "addressRegion": "Galicia", "addressCountry": "ES"},
-        "alumniOf": "Universidade de Vigo",
-        "worksFor": {"@type": "Organization", "name": p["worksFor"]},
+        "address": {"@type": "PostalAddress", "addressRegion": p["address"]["region"],
+                    "addressCountry": p["address"]["country"]},
+        "alumniOf": p["alumniOf"],
         "sameAs": [p["links"]["github"], p["links"]["linkedin"]],
     }
+    if p.get("worksFor"):  # optional: left out when the owner does not name an employer
+        jsonld["worksFor"] = {"@type": "Organization", "name": p["worksFor"]}
     js_strings = {"lang": lang}
     body = "".join([
         f'<a class="skip" href="#main">{esc(ui["nav"]["skip"])}</a>',

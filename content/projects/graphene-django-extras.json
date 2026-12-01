@@ -1,0 +1,15 @@
+{
+  "id": "graphene-django-extras",
+  "featured": true,
+  "order": 1,
+  "repo": "eamigo86/graphene-django-extras",
+  "title": "graphene-django-extras",
+  "tagline": {
+    "en": "Extras functionalities for Graphene-Django",
+    "es": "Funcionalidades extra para Graphene-Django"
+  },
+  "summary": {
+    "en": "Extras functionalities for Graphene-Django",
+    "es": "Funcionalidades extra para Graphene-Django"
+  }
+}

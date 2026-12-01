@@ -12,3 +12,16 @@ the top stating that they were modified.
 
 The personal content of the upstream author (texts, career history, portrait,
 project descriptions and GitHub snapshot) is not part of this repository.
+
+Changes made to the imported files (Apache-2.0 section 4(b)):
+
+- build.py: languages reduced to English (site root) and Spanish (/es/);
+  Open Graph locales set to en_US and es_ES; identity (drawing reference
+  prefix, address, alma mater, LinkedIn handle) is read from
+  content/profile.json instead of being hardcoded; "worksFor" in the JSON-LD
+  is optional; validation rejects unconfigured languages; the {years}
+  placeholder is available in the about text.
+- src/template.html, src/css, src/js, src/fonts and the workflow file were
+  not changed in this task.
+- src/favicon.svg and src/img/avatar.jpg are new files, not taken from the
+  upstream project.

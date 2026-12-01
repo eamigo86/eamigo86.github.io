@@ -1,0 +1,154 @@
+"""Build the site in a temporary copy and check its output. Standard library only, no network.
+
+    python3 -m unittest discover -s tests -v
+"""
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE = "https://eamigo86.github.io/"
+# Identity of the upstream project this generator was imported from: must never reach the output.
+FORBIDDEN = ["toniferr", "Ferreiro", "TF-DWG", "Galicia", "Vigo", "antonio-ferreiro"]
+# Files that may mention the upstream project (attribution) and this test's own list.
+ALLOWED = ("NOTICE", "README.md", "odd/", "tests/")
+
+
+def make_site(dest: Path) -> Path:
+    """Copy the generator and its inputs; the build resolves paths relative to build.py."""
+    shutil.copy(ROOT / "build.py", dest / "build.py")
+    for d in ("src", "content", "data"):
+        shutil.copytree(ROOT / d, dest / d)
+    return dest
+
+
+def run_build(site: Path, *args: str) -> subprocess.CompletedProcess:
+    env = {k: v for k, v in os.environ.items() if k != "GITHUB_TOKEN"}
+    return subprocess.run([sys.executable, "build.py", *args], cwd=site, env=env,
+                          capture_output=True, text=True, timeout=120)
+
+
+def read_text_files(base: Path):
+    for f in sorted(base.rglob("*")):
+        if f.is_file():
+            try:
+                yield f, f.read_text(encoding="utf-8")
+            except UnicodeDecodeError:
+                continue  # fonts, images
+
+
+class BuildTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls._tmp = tempfile.TemporaryDirectory()
+        cls.site = make_site(Path(cls._tmp.name))
+        cls.result = run_build(cls.site)
+        cls.dist = cls.site / "dist"
+        cls.profile = json.loads((ROOT / "content/profile.json").read_text(encoding="utf-8"))
+
+    @classmethod
+    def tearDownClass(cls):
+        cls._tmp.cleanup()
+
+    def page(self, rel: str) -> str:
+        self.assertEqual(self.result.returncode, 0, self.result.stderr)
+        return (self.dist / rel).read_text(encoding="utf-8")
+
+    def jsonld(self) -> dict:
+        m = re.search(r'<script type="application/ld\+json">(.*?)</script>', self.page("index.html"), re.S)
+        return json.loads(m.group(1))
+
+    def test_languages(self):
+        self.assertIn('<html lang="en"', self.page("index.html"))
+        self.assertIn('<html lang="es"', self.page("es/index.html"))
+        self.assertFalse((self.dist / "gl").exists())
+        self.assertFalse((self.dist / "en").exists())
+
+    def test_urls(self):
+        en, es = self.page("index.html"), self.page("es/index.html")
+        self.assertIn(f'<link rel="canonical" href="{SITE}">', en)
+        self.assertIn(f'<link rel="canonical" href="{SITE}es/">', es)
+        for html in (en, es):
+            self.assertIn(f'hreflang="en" href="{SITE}"', html)
+            self.assertIn(f'hreflang="es" href="{SITE}es/"', html)
+            self.assertIn(f'hreflang="x-default" href="{SITE}"', html)
+            self.assertNotIn('hreflang="gl"', html)
+        self.assertIn(f'property="og:url" content="{SITE}"', en)
+        self.assertIn('property="og:locale" content="en_US"', en)
+        self.assertIn('property="og:locale" content="es_ES"', es)
+        sitemap = self.page("sitemap.xml")
+        self.assertIn(f"<loc>{SITE}</loc>", sitemap)
+        self.assertIn(f"<loc>{SITE}es/</loc>", sitemap)
+        self.assertNotIn("/gl/", sitemap)
+
+    def test_json_ld(self):
+        ld = self.jsonld()
+        self.assertEqual(ld["name"], "Ernesto Pérez Amigo")
+        self.assertEqual(ld["jobTitle"], "Senior Backend Developer")
+        self.assertEqual(ld["address"]["addressRegion"], "Florida")
+        self.assertEqual(ld["address"]["addressCountry"], "US")
+        self.assertEqual(ld["alumniOf"], "Universidad de las Ciencias Informáticas")
+        self.assertNotIn("worksFor", ld)
+
+    def test_no_upstream_identity(self):
+        leaks = []
+        for f, text in read_text_files(self.dist):
+            leaks += [f"{f.relative_to(self.dist)}: {w}" for w in FORBIDDEN if w.lower() in text.lower()]
+        tracked = subprocess.run(["git", "ls-files", "--cached", "--others", "--exclude-standard"], cwd=ROOT, capture_output=True, text=True)
+        if tracked.returncode == 0:
+            for rel in tracked.stdout.split():
+                f = ROOT / rel
+                if rel.startswith(ALLOWED) or not f.is_file():
+                    continue
+                try:
+                    text = f.read_text(encoding="utf-8")
+                except UnicodeDecodeError:
+                    continue
+                leaks += [f"{rel}: {w}" for w in FORBIDDEN if w.lower() in text.lower()]
+        self.assertEqual(leaks, [])
+
+    def test_email_is_obfuscated(self):
+        email = self.profile["email"]
+        joined = f'{email["user"]}@{email["domain"]}'
+        for rel in ("index.html", "es/index.html", "404.html"):
+            html = self.page(rel)
+            self.assertNotIn(joined, html)
+            self.assertNotIn("mailto:", html)
+            self.assertIn(f'data-u="{email["user"]}"', html)
+
+    def test_headline_names_no_employer(self):
+        for rel in ("index.html", "es/index.html"):
+            html = self.page(rel)
+            hero = re.search(r'<section class="hero".*?</section>', html, re.S).group(0)
+            head = html.split("<body", 1)[0]
+            for text in (hero, head):
+                for employer in ("International Security Networks", "ISN"):
+                    self.assertNotIn(employer, text)
+
+    def test_missing_translation_fails_build(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            site = make_site(Path(tmp))
+            path = site / "content/career.json"
+            career = json.loads(path.read_text(encoding="utf-8"))
+            career["entries"][0]["role"] = {"en": "Only English"}
+            path.write_text(json.dumps(career), encoding="utf-8")
+            result = run_build(site)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("missing 'es' translation", result.stderr)
+
+    def test_release_build_succeeds(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            site = make_site(Path(tmp))
+            result = run_build(site, "--release")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertTrue((site / "dist/es/index.html").is_file())
+
+
+if __name__ == "__main__":
+    unittest.main()

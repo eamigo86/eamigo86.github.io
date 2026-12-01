@@ -1,0 +1,119 @@
+{
+  "langName": "English",
+  "meta": {
+    "title": "Ernesto Pérez Amigo · Senior Backend Developer",
+    "description": "Senior backend developer working with Python, Django and GraphQL. Author of graphene-django-extras and other open-source libraries."
+  },
+  "nav": {
+    "skip": "Skip to content",
+    "about": "Profile",
+    "projects": "Projects",
+    "career": "Career",
+    "stack": "Stack",
+    "github": "GitHub",
+    "contact": "Contact",
+    "menu": "Menu",
+    "theme": "Switch between dark and light blueprint",
+    "language": "Language"
+  },
+  "hero": {
+    "kicker": "Senior Backend Developer · Python · Django · GraphQL",
+    "greeting": "Hi, I'm",
+    "lead": "I design and build backend systems and APIs with Python and Django. I also write open-source GraphQL libraries, and lately I work with Rust and AI agents.",
+    "diagramHint": "This diagram is the site map: click a service.",
+    "diagramLabel": "Interactive architecture diagram that doubles as the site map",
+    "scroll": "Scroll"
+  },
+  "titleblock": {
+    "project": "Project",
+    "projectValue": "Personal site",
+    "author": "Author",
+    "scale": "Scale",
+    "sheet": "Sheet",
+    "rev": "Rev."
+  },
+  "about": {
+    "title": "Backend developer",
+    "body": [
+      "I am a backend developer with {years} years of experience, most of them building web services with Python, Django and GraphQL.",
+      "I started my career in Cuba, continued it in Spain and I am now based in Miami, Florida.",
+      "In open source I am the author of graphene-django-extras and graphene-django-subscriptions, and I am currently building django-graphex and dj-hyperview.",
+      "My recent work also covers Rust and AI tooling: LLMs, RAG, agents and MCP."
+    ],
+    "figYears": "years of experience",
+    "figRepos": "public repositories",
+    "figStars": "GitHub stars",
+    "figSince": "on GitHub since",
+    "portrait": "Portrait of {name}"
+  },
+  "projects": {
+    "title": "Featured projects",
+    "intro": "Open-source work: the problem each project solves and how it is put together.",
+    "repo": "Code",
+    "demo": "Visit site",
+    "download": "Download",
+    "stars": "stars",
+    "updated": "Updated",
+    "since": "Since",
+    "license": "License",
+    "highlights": "Key decisions",
+    "related": "Related repositories",
+    "diagram": "Architecture diagram of {name}",
+    "otherTitle": "Other projects"
+  },
+  "career": {
+    "title": "Revision history",
+    "intro": "Every stage is a new revision of the drawing: work, education and open source on a single timeline.",
+    "present": "present",
+    "trackWork": "Professional",
+    "trackOss": "Open source",
+    "trackEdu": "Education",
+    "draft": "draft",
+    "filter": "Filter the timeline",
+    "filterAll": "All"
+  },
+  "stack": {
+    "title": "Stack layers",
+    "intro": "The technologies I work with, arranged as layers of a system. Good practices cut across all of them.",
+    "crosscut": "Cross-cutting"
+  },
+  "github": {
+    "title": "GitHub activity",
+    "contributions": "{count} contributions in the last year",
+    "contribLabel": "Contribution calendar for the last year",
+    "contribDay": "{count} contributions on {date}",
+    "languages": "Languages by code volume",
+    "all": "See all repositories",
+    "fetched": "GitHub data from {date}",
+    "less": "Less",
+    "more": "More",
+    "other": "Other",
+    "noDescription": "No description"
+  },
+  "contact": {
+    "title": "Shall we build something?",
+    "body": "A backend project, an open-source collaboration or just a good technical conversation: drop me a line.",
+    "email": "Email",
+    "linkedin": "LinkedIn",
+    "github": "GitHub"
+  },
+  "footer": {
+    "built": "Built with framework-free HTML, CSS and JavaScript, generated with Python and published with GitHub Actions.",
+    "source": "Source code",
+    "top": "Back to top"
+  },
+  "months": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec"
+  ]
+}

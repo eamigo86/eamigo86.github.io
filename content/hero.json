@@ -1,0 +1,214 @@
+{
+  "cols": 40,
+  "rows": 27,
+  "groups": [
+    {
+      "x": 18.5,
+      "y": 0,
+      "w": 12.5,
+      "h": 27,
+      "label": "services"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "visitor",
+      "x": 0,
+      "y": 12,
+      "w": 6,
+      "kind": "user",
+      "label": {
+        "en": "you",
+        "es": "tú"
+      },
+      "sub": "https"
+    },
+    {
+      "id": "gateway",
+      "x": 8.5,
+      "y": 11.5,
+      "w": 8,
+      "kind": "gateway",
+      "label": "api-gateway",
+      "sub": "eamigo86",
+      "accent": true,
+      "h": 4
+    },
+    {
+      "id": "about",
+      "x": 20,
+      "y": 1.5,
+      "w": 9.5,
+      "kind": "service",
+      "label": "profile.svc",
+      "sub": {
+        "en": "profile",
+        "es": "perfil"
+      },
+      "href": "#about"
+    },
+    {
+      "id": "projects",
+      "x": 20,
+      "y": 5.75,
+      "w": 9.5,
+      "kind": "service",
+      "label": "projects.svc",
+      "sub": {
+        "en": "projects",
+        "es": "proyectos"
+      },
+      "href": "#projects"
+    },
+    {
+      "id": "career",
+      "x": 20,
+      "y": 10,
+      "w": 9.5,
+      "kind": "service",
+      "label": "career.svc",
+      "sub": {
+        "en": "career",
+        "es": "trayectoria"
+      },
+      "href": "#career"
+    },
+    {
+      "id": "stack",
+      "x": 20,
+      "y": 14.25,
+      "w": 9.5,
+      "kind": "service",
+      "label": "stack.svc",
+      "sub": {
+        "en": "stack",
+        "es": "capas"
+      },
+      "href": "#stack"
+    },
+    {
+      "id": "github",
+      "x": 20,
+      "y": 18.5,
+      "w": 9.5,
+      "kind": "service",
+      "label": "github.adapter",
+      "sub": {
+        "en": "activity",
+        "es": "actividad"
+      },
+      "href": "#github"
+    },
+    {
+      "id": "contact",
+      "x": 20,
+      "y": 22.75,
+      "w": 9.5,
+      "kind": "service",
+      "label": "contact.svc",
+      "sub": {
+        "en": "contact",
+        "es": "contacto"
+      },
+      "href": "#contact"
+    },
+    {
+      "id": "repos",
+      "x": 33,
+      "y": 5.75,
+      "w": 7,
+      "kind": "repo",
+      "label": "repos",
+      "sub": "git"
+    },
+    {
+      "id": "events",
+      "x": 33,
+      "y": 10,
+      "w": 7,
+      "kind": "db",
+      "label": "event-log",
+      "sub": {
+        "en": "since 2010",
+        "es": "desde 2010"
+      }
+    },
+    {
+      "id": "agents",
+      "x": 33,
+      "y": 14.25,
+      "w": 7,
+      "kind": "cube",
+      "label": "agents",
+      "sub": "LLM · MCP"
+    },
+    {
+      "id": "ghapi",
+      "x": 33,
+      "y": 18.5,
+      "w": 7,
+      "kind": "external",
+      "label": "api.github",
+      "sub": "REST"
+    },
+    {
+      "id": "mail",
+      "x": 33,
+      "y": 22.75,
+      "w": 7,
+      "kind": "external",
+      "label": "inbox",
+      "sub": "smtp"
+    }
+  ],
+  "edges": [
+    {
+      "from": "visitor",
+      "to": "gateway"
+    },
+    {
+      "from": "gateway",
+      "to": "about"
+    },
+    {
+      "from": "gateway",
+      "to": "projects"
+    },
+    {
+      "from": "gateway",
+      "to": "career"
+    },
+    {
+      "from": "gateway",
+      "to": "stack"
+    },
+    {
+      "from": "gateway",
+      "to": "github"
+    },
+    {
+      "from": "gateway",
+      "to": "contact"
+    },
+    {
+      "from": "projects",
+      "to": "repos"
+    },
+    {
+      "from": "career",
+      "to": "events"
+    },
+    {
+      "from": "stack",
+      "to": "agents"
+    },
+    {
+      "from": "github",
+      "to": "ghapi"
+    },
+    {
+      "from": "contact",
+      "to": "mail"
+    }
+  ]
+}

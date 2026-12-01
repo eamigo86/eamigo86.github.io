@@ -1,0 +1,126 @@
+{
+  "crosscut": {
+    "label": {
+      "en": "Practices",
+      "es": "Prácticas"
+    },
+    "items": [
+      {
+        "en": "Clean/Hexagonal architecture",
+        "es": "Arquitectura Clean/Hexagonal"
+      },
+      "Testing/TDD"
+    ]
+  },
+  "layers": [
+    {
+      "id": "languages",
+      "label": {
+        "en": "Languages",
+        "es": "Lenguajes"
+      },
+      "items": [
+        "Python",
+        "Rust",
+        "JavaScript",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "backend",
+      "label": {
+        "en": "Backend and APIs",
+        "es": "Backend y APIs"
+      },
+      "items": [
+        "Django",
+        "FastAPI",
+        "Litestar",
+        "GraphQL",
+        "Pydantic",
+        "Graphene",
+        "Django Channels / WebSockets",
+        "PyO3",
+        "REST",
+        "SOAP / XML"
+      ]
+    },
+    {
+      "id": "data",
+      "label": {
+        "en": "Data",
+        "es": "Datos"
+      },
+      "items": [
+        "PostgreSQL",
+        "MySQL",
+        "MongoDB",
+        "SQLite",
+        "Supabase"
+      ]
+    },
+    {
+      "id": "ai",
+      "label": {
+        "en": "AI",
+        "es": "IA"
+      },
+      "items": [
+        "LLMs",
+        "RAG",
+        {
+          "en": "Agents",
+          "es": "Agentes"
+        },
+        "MCP",
+        "Claude"
+      ]
+    },
+    {
+      "id": "cloud",
+      "label": {
+        "en": "Cloud and DevOps",
+        "es": "Cloud y DevOps"
+      },
+      "items": [
+        "Docker",
+        "Google Cloud",
+        "GitHub Actions",
+        "Prometheus · Grafana"
+      ]
+    },
+    {
+      "id": "frontend",
+      "label": {
+        "en": "Frontend and mobile",
+        "es": "Frontend y móvil"
+      },
+      "items": [
+        "HTML",
+        "CSS",
+        "TailwindCSS",
+        "HTMX",
+        "Alpine.js",
+        "Datastar",
+        "React Native / Expo",
+        {
+          "en": "Hyperview (server-driven UI)",
+          "es": "Hyperview (UI dirigida por el servidor)"
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "label": {
+        "en": "Tools",
+        "es": "Herramientas"
+      },
+      "items": [
+        "Git",
+        "GitHub",
+        "GitLab",
+        "Jira"
+      ]
+    }
+  ]
+}

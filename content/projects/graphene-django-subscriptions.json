@@ -1,0 +1,15 @@
+{
+  "id": "graphene-django-subscriptions",
+  "featured": true,
+  "order": 2,
+  "repo": "eamigo86/graphene-django-subscriptions",
+  "title": "graphene-django-subscriptions",
+  "tagline": {
+    "en": "This package adds support to Subscription's requests and its integration with websockets using Channels package.",
+    "es": "Este paquete añade soporte para peticiones de Subscription y su integración con websockets mediante el paquete Channels."
+  },
+  "summary": {
+    "en": "This package adds support to Subscription's requests and its integration with websockets using Channels package.",
+    "es": "Este paquete añade soporte para peticiones de Subscription y su integración con websockets mediante el paquete Channels."
+  }
+}

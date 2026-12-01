@@ -1,0 +1,168 @@
+{
+  "_comment": "Entries render top to bottom in this order (newest first). track: work | oss | edu. Optional \"points\" renders as a bullet list. Entries with \"draft\": true show a badge locally and make `build.py --release` fail, so nothing unfinished gets published.",
+  "entries": [
+    {
+      "track": "work",
+      "start": 2024,
+      "current": true,
+      "role": "Senior Backend Developer",
+      "org": {
+        "en": "International Security Networks · West Palm Beach, Florida (hybrid)",
+        "es": "International Security Networks · West Palm Beach, Florida (híbrido)"
+      },
+      "tags": [
+        "Python",
+        "Django",
+        "REST",
+        "GraphQL"
+      ],
+      "points": {
+        "en": [
+          "I design and maintain the REST/GraphQL APIs of the ISN Suite platform with Python and Django.",
+          "Migrated monolith features to microservices (report generation, global search, data import), cutting response times by more than 70%.",
+          "Set up the GitLab CI/CD pipeline to automate testing and deployments."
+        ],
+        "es": [
+          "Diseño y mantengo las APIs REST/GraphQL de la plataforma ISN Suite con Python y Django.",
+          "Migré features del monolito a microservicios (generación de reportes, búsqueda global, importación de datos), reduciendo el tiempo de respuesta en más del 70%.",
+          "Implementé el pipeline de CI/CD con GitLab para automatizar despliegues y pruebas."
+        ]
+      }
+    },
+    {
+      "track": "work",
+      "start": 2022,
+      "end": 2024,
+      "role": "Senior Backend Developer",
+      "org": {
+        "en": "Cathedral Software · Remote",
+        "es": "Cathedral Software · Remoto"
+      },
+      "tags": [
+        "Python",
+        "Django",
+        "REST"
+      ],
+      "points": {
+        "en": [
+          "Client: a global strategy consulting firm (confidential).",
+          "Built and maintained critical backend systems, with a focus on reliability, security and scalability."
+        ],
+        "es": [
+          "Cliente: firma global de consultoría estratégica (confidencial).",
+          "Desarrollo y mantenimiento de sistemas backend críticos, con foco en fiabilidad, seguridad y escalabilidad."
+        ]
+      }
+    },
+    {
+      "track": "work",
+      "start": 2019,
+      "end": 2022,
+      "role": "Backend Python/Django Developer",
+      "org": {
+        "en": "Mr. Milú · Madrid, Spain",
+        "es": "Mr. Milú · Madrid, España"
+      },
+      "tags": [
+        "Python",
+        "Django",
+        "REST"
+      ],
+      "points": {
+        "en": [
+          "Built and maintained the Leonardo247 system (Django) as one of the most experienced developers on the team.",
+          "Contributed to the architecture design, business logic and evolution of the system in production."
+        ],
+        "es": [
+          "Desarrollé y mantuve el sistema Leonardo247 (Django), siendo uno de los desarrolladores con mayor experiencia del equipo.",
+          "Colaboré en el diseño de la arquitectura, la lógica de negocio y la evolución del sistema en producción."
+        ]
+      }
+    },
+    {
+      "track": "work",
+      "start": 2018,
+      "end": 2019,
+      "role": "Backend Developer",
+      "org": {
+        "en": "Wegow · Madrid, Spain",
+        "es": "Wegow · Madrid, España"
+      },
+      "tags": [
+        "Python",
+        "Django",
+        "REST"
+      ],
+      "summary": {
+        "en": "Backend development in Django (Python): APIs, data models, business logic and maintenance of production services.",
+        "es": "Desarrollo backend en Django (Python): APIs, modelos de datos, lógica de negocio y mantenimiento de servicios en producción."
+      }
+    },
+    {
+      "track": "work",
+      "start": 2017,
+      "end": 2018,
+      "role": "Senior Backend Developer",
+      "org": {
+        "en": "International Security Networks · Remote (Móstoles, Madrid)",
+        "es": "International Security Networks · Remoto (Móstoles, Madrid)"
+      },
+      "tags": [
+        "Python",
+        "Django",
+        "REST",
+        "GraphQL"
+      ],
+      "summary": {
+        "en": "Specialized in web services development with GraphQL, Python and Django.",
+        "es": "Especializado en el desarrollo de servicios web con GraphQL, Python y Django."
+      }
+    },
+    {
+      "track": "work",
+      "start": 2015,
+      "end": 2018,
+      "role": {
+        "en": "Software Developer and Lecturer",
+        "es": "Desarrollador de software y profesor"
+      },
+      "org": "Universidad de Guantánamo · Guantánamo, Cuba",
+      "tags": [
+        "Django",
+        "Bootstrap"
+      ],
+      "summary": {
+        "en": "Backend developer in the Infotechnology group of the university's Doctoral Training School, and lecturer at the Faculty of Computer Engineering.",
+        "es": "Desarrollador backend del grupo de Infotecnología de la Escuela de Formación Doctoral de la universidad y profesor de la Facultad de Ingeniería Informática."
+      }
+    },
+    {
+      "track": "work",
+      "start": 2010,
+      "end": 2015,
+      "role": {
+        "en": "IT Specialist",
+        "es": "Especialista en TI"
+      },
+      "org": "UEB de Investigación y Proyectos Hidráulicos Guantánamo · Guantánamo, Cuba",
+      "tags": [
+        "Django",
+        "Bootstrap"
+      ],
+      "summary": {
+        "en": "Built custom software to automate the company's key processes, improving operational efficiency.",
+        "es": "Desarrollé sistemas informáticos a medida para automatizar procesos clave de la empresa, mejorando la eficiencia operativa."
+      }
+    },
+    {
+      "track": "edu",
+      "start": 2006,
+      "end": 2011,
+      "role": {
+        "en": "Computer Science Engineering degree",
+        "es": "Ingeniero en Ciencias Informáticas"
+      },
+      "org": "Universidad de las Ciencias Informáticas"
+    }
+  ]
+}

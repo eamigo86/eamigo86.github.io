@@ -1,0 +1,13 @@
+{
+  "id": "cube-solver-rust",
+  "repo": "eamigo86/cube-solver-rust",
+  "title": "cube-solver-rust",
+  "tagline": {
+    "en": "Scan a Rubik's cube with your webcam and get the solution, step by step on an animated 3D cube.",
+    "es": "Escanea un cubo de Rubik con tu webcam y obtén la solución, paso a paso sobre un cubo 3D animado."
+  },
+  "summary": {
+    "en": "Scan a Rubik's cube with your webcam and get the solution, step by step on an animated 3D cube.",
+    "es": "Escanea un cubo de Rubik con tu webcam y obtén la solución, paso a paso sobre un cubo 3D animado."
+  }
+}

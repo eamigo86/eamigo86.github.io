@@ -1,0 +1,15 @@
+{
+  "id": "dj-hyperview",
+  "featured": true,
+  "order": 4,
+  "repo": "eamigo86/dj-hyperview",
+  "title": "dj-hyperview",
+  "tagline": {
+    "en": "A Django package for building server-driven mobile apps with Hyperview.",
+    "es": "Un paquete de Django para crear aplicaciones móviles dirigidas por el servidor con Hyperview."
+  },
+  "summary": {
+    "en": "A Django package for building server-driven mobile apps with Hyperview.",
+    "es": "Un paquete de Django para crear aplicaciones móviles dirigidas por el servidor con Hyperview."
+  }
+}

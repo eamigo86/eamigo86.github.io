@@ -1,0 +1,13 @@
+{
+  "id": "invoicehub",
+  "repo": "eamigo86/invoicehub",
+  "title": "invoicehub",
+  "tagline": {
+    "en": "Multi-tenant invoicing SaaS in Django: invoices, PDFs, bank reconciliation and an AI assistant.",
+    "es": "SaaS multiinquilino de facturación en Django: facturas, PDF, conciliación bancaria y un asistente de IA."
+  },
+  "summary": {
+    "en": "Multi-tenant invoicing SaaS in Django: invoices, PDFs, bank reconciliation and an AI assistant.",
+    "es": "SaaS multiinquilino de facturación en Django: facturas, PDF, conciliación bancaria y un asistente de IA."
+  }
+}

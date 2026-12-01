@@ -1,0 +1,119 @@
+{
+  "langName": "Español",
+  "meta": {
+    "title": "Ernesto Pérez Amigo · Senior Backend Developer",
+    "description": "Desarrollador backend sénior especializado en Python, Django y GraphQL. Autor de graphene-django-extras y otras librerías de código abierto."
+  },
+  "nav": {
+    "skip": "Saltar al contenido",
+    "about": "Perfil",
+    "projects": "Proyectos",
+    "career": "Trayectoria",
+    "stack": "Stack",
+    "github": "GitHub",
+    "contact": "Contacto",
+    "menu": "Menú",
+    "theme": "Cambiar entre plano oscuro y claro",
+    "language": "Idioma"
+  },
+  "hero": {
+    "kicker": "Senior Backend Developer · Python · Django · GraphQL",
+    "greeting": "Hola, soy",
+    "lead": "Diseño y construyo sistemas backend y APIs con Python y Django. También escribo librerías GraphQL de código abierto y últimamente trabajo con Rust y agentes de IA.",
+    "diagramHint": "Este diagrama es el mapa del sitio: pulsa un servicio.",
+    "diagramLabel": "Diagrama de arquitectura interactivo que sirve de mapa del sitio",
+    "scroll": "Desplázate"
+  },
+  "titleblock": {
+    "project": "Proyecto",
+    "projectValue": "Sitio personal",
+    "author": "Autor",
+    "scale": "Escala",
+    "sheet": "Hoja",
+    "rev": "Rev."
+  },
+  "about": {
+    "title": "Desarrollador backend",
+    "body": [
+      "Soy desarrollador backend con {years} años de experiencia, la mayoría construyendo servicios web con Python, Django y GraphQL.",
+      "Empecé mi carrera en Cuba, la continué en España y ahora resido en Miami, Florida.",
+      "En código abierto soy autor de graphene-django-extras y graphene-django-subscriptions, y actualmente desarrollo django-graphex y dj-hyperview.",
+      "Mi trabajo reciente incluye también Rust y herramientas de IA: LLMs, RAG, agentes y MCP."
+    ],
+    "figYears": "años de experiencia",
+    "figRepos": "repositorios públicos",
+    "figStars": "estrellas en GitHub",
+    "figSince": "en GitHub desde",
+    "portrait": "Retrato de {name}"
+  },
+  "projects": {
+    "title": "Proyectos destacados",
+    "intro": "Trabajo de código abierto: qué problema resuelve cada proyecto y cómo está construido.",
+    "repo": "Código",
+    "demo": "Ver web",
+    "download": "Descargar",
+    "stars": "estrellas",
+    "updated": "Actualizado",
+    "since": "Desde",
+    "license": "Licencia",
+    "highlights": "Decisiones clave",
+    "related": "Repositorios relacionados",
+    "diagram": "Diagrama de arquitectura de {name}",
+    "otherTitle": "Otros proyectos"
+  },
+  "career": {
+    "title": "Historial de revisiones",
+    "intro": "Cada etapa es una nueva revisión del plano: trabajo, formación y código abierto en una misma línea de tiempo.",
+    "present": "actualidad",
+    "trackWork": "Profesional",
+    "trackOss": "Código abierto",
+    "trackEdu": "Formación",
+    "draft": "borrador",
+    "filter": "Filtrar la trayectoria",
+    "filterAll": "Todo"
+  },
+  "stack": {
+    "title": "Capas del stack",
+    "intro": "Las tecnologías con las que trabajo, ordenadas como capas de un sistema. Las buenas prácticas las atraviesan todas.",
+    "crosscut": "Transversal"
+  },
+  "github": {
+    "title": "Actividad en GitHub",
+    "contributions": "{count} contribuciones en el último año",
+    "contribLabel": "Calendario de contribuciones del último año",
+    "contribDay": "{count} contribuciones el {date}",
+    "languages": "Lenguajes por volumen de código",
+    "all": "Ver todos los repositorios",
+    "fetched": "Datos de GitHub del {date}",
+    "less": "Menos",
+    "more": "Más",
+    "other": "Otros",
+    "noDescription": "Sin descripción"
+  },
+  "contact": {
+    "title": "¿Construimos algo?",
+    "body": "Un proyecto backend, una colaboración de código abierto o simplemente una buena conversación técnica: escríbeme.",
+    "email": "Email",
+    "linkedin": "LinkedIn",
+    "github": "GitHub"
+  },
+  "footer": {
+    "built": "Construido con HTML, CSS y JavaScript sin frameworks, generado con Python y publicado con GitHub Actions.",
+    "source": "Código fuente",
+    "top": "Volver arriba"
+  },
+  "months": [
+    "Ene",
+    "Feb",
+    "Mar",
+    "Abr",
+    "May",
+    "Jun",
+    "Jul",
+    "Ago",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dic"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Ernesto Pérez Amigo",
+  "shortName": "Ernesto Pérez Amigo",
+  "initials": "EPA",
+  "siteUrl": "https://eamigo86.github.io/",
+  "sourceRepo": "eamigo86/eamigo86.github.io",
+  "careerStart": 2010,
+  "location": {
+    "en": "Miami, Florida, USA",
+    "es": "Miami, Florida, EE. UU."
+  },
+  "address": {
+    "region": "Florida",
+    "country": "US"
+  },
+  "alumniOf": "Universidad de las Ciencias Informáticas",
+  "links": {
+    "github": "https://github.com/eamigo86",
+    "linkedin": "https://www.linkedin.com/in/eamigo86/"
+  },
+  "email": {
+    "user": "eamigop86",
+    "domain": "gmail.com"
+  },
+  "github": {
+    "user": "eamigo86",
+    "exclude": []
+  }
+}
